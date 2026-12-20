@@ -1,0 +1,144 @@
+{
+  "version": "0.8.4",
+  "host": "Microsoft Windows 10.0.22621",
+  "target": "x86_64-pc-windows-msvc",
+  "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "cli_sha256": "99961fbe19a21d385778446a8684d16ce119518eca208a15f8cc16c271b6b770",
+  "command": "cargo test --release --all-features --offline --locked -- --include-ignored",
+  "release_tests": [
+    {
+      "suite": "src/lib.rs",
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "src/main.rs",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "src/bin/fieldglass-cli.rs",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/audit.rs",
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/benchmark.rs",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/deep_capture.rs",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/engine.rs",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/evaluation.rs",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/evidence_upgrade.rs",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/ingestion.rs",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/intake_independent.rs",
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/integrity_independent.rs",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/overhaul.rs",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/parser_boundaries.rs",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/resource_independent.rs",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/review_benchmark.rs",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/review_policy.rs",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/semantic.rs",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/sessions.rs",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "tests/website.rs",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "doc-tests",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "passed": 125.0,
+  "failed": 0.0,
+  "ignored": 0.0,
+  "compiler_diagnostics": 0,
+  "clippy": "cargo clippy --all-targets --all-features --offline --release --locked -- -D warnings",
+  "fmt": "pass",
+  "clippy_status": "pass",
+  "bins_build": "pass"
+}

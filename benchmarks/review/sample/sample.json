@@ -1,0 +1,618 @@
+{
+  "schema": "fieldglass-evidence-report-v2",
+  "project": "sample",
+  "run": 3,
+  "timestamp_utc": "2026-12-20T11:00:38Z",
+  "status": "Incomplete analysis",
+  "analysis_profile": "Maximum Quality",
+  "coverage": {
+    "http": {
+      "imported": 3,
+      "analyzed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "total_known": true
+    },
+    "bodies": {
+      "Error response": 1,
+      "Missing response body": 2
+    },
+    "body_states": {
+      "Inapplicable": 1,
+      "Unavailable": 2
+    },
+    "diagnostics_by_cause": {
+      "Capture or representation deficiency": 3
+    },
+    "body_evidence_required": 2,
+    "body_evidence_available": 0,
+    "parser_attempts": 0,
+    "complete_parse": 0,
+    "partial_parse": 0,
+    "rule_execution": {
+      "ACL-001": 2,
+      "API-001": 2,
+      "AUTH-001": 2,
+      "CFG-001": 1,
+      "CORS-001": 3,
+      "CORS-002": 3,
+      "DOM-001": 2,
+      "GHSA-35jh-r3h4-6jhm": 1,
+      "HDR-001": 1,
+      "HDR-002": 1,
+      "HDR-003": 3,
+      "HDR-004": 1,
+      "HDR-005": 1,
+      "HDR-006": 1,
+      "HTTP-001": 3,
+      "SEC-001": 5
+    },
+    "rule_applicability": {
+      "ACL-001": "Applicable input evaluated",
+      "API-001": "Applicable input evaluated",
+      "AUTH-001": "Applicable input evaluated",
+      "CACHE-001": "Applicability not established",
+      "CFG-001": "Applicable input evaluated",
+      "CORS-001": "Applicable input evaluated",
+      "CORS-002": "Applicable input evaluated",
+      "CSP-001": "Applicability not established",
+      "DOM-001": "Applicable input evaluated",
+      "DOM-002": "Applicability not established",
+      "FORM-001": "Applicability not established",
+      "GHSA-35jh-r3h4-6jhm": "Applicable input evaluated",
+      "HDR-001": "Applicable input evaluated",
+      "HDR-002": "Applicable input evaluated",
+      "HDR-003": "Applicable input evaluated",
+      "HDR-004": "Applicable input evaluated",
+      "HDR-005": "Applicable input evaluated",
+      "HDR-006": "Applicable input evaluated",
+      "HDR-007": "Applicability not established",
+      "HTTP-001": "Applicable input evaluated",
+      "MIX-001": "Applicability not established",
+      "SEC-001": "Applicable input evaluated",
+      "SESSION-001": "Applicability not established"
+    },
+    "evidence": {
+      "observations": 6,
+      "by_class": {
+        "Informational observation": 3,
+        "Potential vulnerability": 2,
+        "Security misconfiguration": 1,
+        "Strong evidence requiring confirmation": 0,
+        "Verified vulnerability": 0
+      },
+      "closed": 0,
+      "in_focus": 2,
+      "with_capture_entries": 3,
+      "with_source_artifact": 3,
+      "operator_verified": 0
+    },
+    "preflight": {
+      "entries": 3,
+      "states": {
+        "Body absent from capture": 2,
+        "Error response": 1
+      }
+    },
+    "historical_or_unknown_capture_artifacts": 0
+  },
+  "optional_analyzer": null,
+  "zap_failure": null,
+  "rule_limitations": "Rule counts describe observed inputs where a detector executed. Untested contexts, unavailable evidence and unsupported rules remain outside the result.",
+  "verified_status_basis": "An operator attests to the control and repeated outcome. Fieldglass validates consistency and scope without replay. Rule priorities and scanner agreement do not establish severity or impact.",
+  "artifacts": [
+    {
+      "artifact": "api.json",
+      "type": "JSON",
+      "sha256": "6bea0f5cf8c01d2e9d88d80951390aee2403266e59bb17a3a1a1485fefa38d69",
+      "bytes": 346,
+      "coverage": null,
+      "credential_context": {},
+      "observed_documents": [
+        {
+          "resource": "api.json",
+          "kind": "JSON",
+          "sha256": "6bea0f5cf8c01d2e9d88d80951390aee2403266e59bb17a3a1a1485fefa38d69",
+          "bytes": 346,
+          "entry": 0,
+          "encoding": "UTF-8"
+        }
+      ],
+      "coverage_notes": []
+    },
+    {
+      "artifact": "checkout.har",
+      "type": "HAR",
+      "sha256": "eb05f4be0b50e00f4781ec3d1e8036051c9ba06e80ffe602cc2b459efeaaa9a8",
+      "bytes": 328,
+      "coverage": {
+        "imported": 1,
+        "analyzed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "enumerated": true,
+        "bodies": {
+          "Error response": 1
+        },
+        "modules": {
+          "HTTP response metadata": 1
+        },
+        "reasons": {},
+        "diagnostics": [
+          {
+            "first": 1,
+            "last": 1,
+            "resource": "https://atlas.example/checkout",
+            "status": 503,
+            "stage": "Response body",
+            "reason": "Error response",
+            "recovery": "The recorded error is retained as metadata. Application body checks were inapplicable."
+          }
+        ],
+        "diagnostic_overflow": 0,
+        "preflight": {
+          "entries": 1,
+          "states": {
+            "Error response": 1
+          }
+        }
+      },
+      "credential_context": {},
+      "observed_documents": [],
+      "coverage_notes": []
+    },
+    {
+      "artifact": "client.ts",
+      "type": "TS",
+      "sha256": "fcb611f9c19d6c3a5279855b1478e0d116c4975b3409f49c17692b1b0d4cad6c",
+      "bytes": 204,
+      "coverage": null,
+      "credential_context": {},
+      "observed_documents": [
+        {
+          "resource": "client.ts",
+          "kind": "TS",
+          "sha256": "fcb611f9c19d6c3a5279855b1478e0d116c4975b3409f49c17692b1b0d4cad6c",
+          "bytes": 204,
+          "entry": 0,
+          "encoding": "UTF-8"
+        }
+      ],
+      "coverage_notes": []
+    },
+    {
+      "artifact": "database.json",
+      "type": "JSON",
+      "sha256": "92a6903ac6ba7a85ea7a99a80ef3be90c990a11061a7d03d2d712223f0127b7f",
+      "bytes": 41,
+      "coverage": null,
+      "credential_context": {},
+      "observed_documents": [
+        {
+          "resource": "database.json",
+          "kind": "JSON",
+          "sha256": "92a6903ac6ba7a85ea7a99a80ef3be90c990a11061a7d03d2d712223f0127b7f",
+          "bytes": 41,
+          "entry": 0,
+          "encoding": "UTF-8"
+        }
+      ],
+      "coverage_notes": []
+    },
+    {
+      "artifact": "package-lock.json",
+      "type": "NPM",
+      "sha256": "a061b0a5d1798cc2ee008d2b8786e852fff46baae1c8abcbbc8fd3230a9594e2",
+      "bytes": 130,
+      "coverage": null,
+      "credential_context": {},
+      "observed_documents": [
+        {
+          "resource": "package-lock.json",
+          "kind": "NPM",
+          "sha256": "a061b0a5d1798cc2ee008d2b8786e852fff46baae1c8abcbbc8fd3230a9594e2",
+          "bytes": 130,
+          "entry": 0,
+          "encoding": "UTF-8"
+        }
+      ],
+      "coverage_notes": [
+        "Checked 1 exact npm versions. 0 dependency records lacked an exact version. Compared against 204 bundled npm advisory ranges from 2026-12-08."
+      ]
+    },
+    {
+      "artifact": "session.har",
+      "type": "HAR",
+      "sha256": "9280ee5c3ff12dc5743601a82829acaf1c2e4ccf7e6ab2f507e73de1ecf57949",
+      "bytes": 455,
+      "coverage": {
+        "imported": 2,
+        "analyzed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "enumerated": true,
+        "bodies": {
+          "Missing response body": 2
+        },
+        "modules": {
+          "HTTP response metadata": 2
+        },
+        "reasons": {},
+        "diagnostics": [
+          {
+            "first": 1,
+            "last": 1,
+            "resource": "https://atlas.example/api/account",
+            "status": 200,
+            "stage": "Response body",
+            "reason": "Missing response body",
+            "recovery": "Export a capture with response content. A body absent from the export cannot be reconstructed."
+          },
+          {
+            "first": 2,
+            "last": 2,
+            "resource": "https://atlas.example/dashboard",
+            "status": 200,
+            "stage": "Response body",
+            "reason": "Missing response body",
+            "recovery": "Export a capture with response content. A body absent from the export cannot be reconstructed."
+          }
+        ],
+        "diagnostic_overflow": 0,
+        "preflight": {
+          "entries": 2,
+          "states": {
+            "Body absent from capture": 2
+          }
+        }
+      },
+      "credential_context": {},
+      "observed_documents": [],
+      "coverage_notes": []
+    },
+    {
+      "artifact": "session.js",
+      "type": "JS",
+      "sha256": "abbcc6f9650b00d284baefc3101ed5b91ff77640b48828896958fab0f72419e1",
+      "bytes": 122,
+      "coverage": null,
+      "credential_context": {},
+      "observed_documents": [
+        {
+          "resource": "session.js",
+          "kind": "JS",
+          "sha256": "abbcc6f9650b00d284baefc3101ed5b91ff77640b48828896958fab0f72419e1",
+          "bytes": 122,
+          "entry": 0,
+          "encoding": "UTF-8"
+        }
+      ],
+      "coverage_notes": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "FG-b7aca0eab40b87f083b6eac53d87b5f450ef7c9c6928c1dd6af55a2be99d0ad2",
+      "rule": "DOM-001",
+      "title": "Browser URL data reaches an HTML sink",
+      "line": 7,
+      "occurrences": [
+        {
+          "id": "FG-b7aca0eab40b87f083b6eac53d87b5f450ef7c9c6928c1dd6af55a2be99d0ad2",
+          "artifact": "client.ts",
+          "sha256": "fcb611f9c19d6c3a5279855b1478e0d116c4975b3409f49c17692b1b0d4cad6c"
+        }
+      ],
+      "classification": "Potential vulnerability",
+      "closed": false,
+      "assessment_basis": "The recorded indicator needs context and independent evidence of impact.",
+      "verification_state": "Suspected",
+      "impact_verified": false,
+      "rule_priority": "Medium",
+      "vulnerability_severity": null,
+      "manual_checklist": [
+        "Identify the approved run, supporting artifact digest and applicable policy. Record any missing evidence.",
+        "Ask the maintainer to document reachability and any encoding or sanitization in the deployed build. A modeled path alone leaves runtime behavior unknown.",
+        "Compare a documented control with two independent observations under the same preconditions. Retain redacted transcripts and describe the actual impact.",
+        "If evidence is incomplete, keep the item unverified. Record intentional behavior or duplicates separately."
+      ],
+      "operator_reproduction": null,
+      "duplicate_of": null,
+      "remediation": "Use textContent for plain text or sanitize HTML with an appropriate library.",
+      "evidence_sources": [
+        "Fieldglass"
+      ],
+      "tool_evidence": [],
+      "details": {
+        "Affected resource": "client.ts",
+        "Artifact SHA-256": "fcb611f9c19d6c3a5279855b1478e0d116c4975b3409f49c17692b1b0d4cad6c",
+        "Assessment": "Potential vulnerability",
+        "Assessment basis": "The recorded indicator needs context and independent evidence of impact.",
+        "CWE": "CWE-79",
+        "Category": "DOM injection",
+        "Evidence basis": "Possible source-code flow",
+        "Evidence sources": "Fieldglass",
+        "Expected behavior": "Keep untrusted browser input out of HTML sinks",
+        "Finding ID": "FG-b7aca0eab40b87f083b6eac53d87b5f450ef7c9c6928c1dd6af55a2be99d0ad2",
+        "Limitations": "Runtime types, sanitizers, policy and reachability require review.",
+        "Observation confidence": "1 / 3 · Modeled behavior requires verification",
+        "Observed behavior": "URL source at line 6 can reach innerHTML at line 7.",
+        "Potential impact": "The observed path may permit unintended markup interpretation.",
+        "Rule ID": "DOM-001",
+        "Rule revision": "ba5f8567e7c2ecd2945cf45e667189f0de5958ed2288fb880ea40cf781248ae7",
+        "Verification": "Unverified",
+        "Vulnerability severity": "Undetermined"
+      }
+    },
+    {
+      "id": "FG-b66724cb532bf5884a138b4e55f23b9b10130ced375a83168316f59dbfe31d30",
+      "rule": "GHSA-35jh-r3h4-6jhm",
+      "title": "Locked package matches a published advisory",
+      "line": 0,
+      "occurrences": [
+        {
+          "id": "FG-b66724cb532bf5884a138b4e55f23b9b10130ced375a83168316f59dbfe31d30",
+          "artifact": "package-lock.json",
+          "sha256": "a061b0a5d1798cc2ee008d2b8786e852fff46baae1c8abcbbc8fd3230a9594e2"
+        }
+      ],
+      "classification": "Potential vulnerability",
+      "closed": false,
+      "assessment_basis": "A pattern or version match alone cannot establish active exposure or deployment impact.",
+      "verification_state": "Needs Manual Verification",
+      "impact_verified": false,
+      "rule_priority": "Info",
+      "vulnerability_severity": null,
+      "manual_checklist": [
+        "Identify the approved run, supporting artifact digest and applicable policy. Record any missing evidence.",
+        "Confirm the shipped version, local fixes and component usage against the owner's build records and the cited advisory.",
+        "Compare a documented control with two independent observations under the same preconditions. Retain redacted transcripts and describe the actual impact.",
+        "If evidence is incomplete, keep the item unverified. Record intentional behavior or duplicates separately."
+      ],
+      "operator_reproduction": null,
+      "duplicate_of": null,
+      "remediation": "Review the GHSA advisory, update the lockfile to a fixed version, and rerun tests.",
+      "evidence_sources": [
+        "Bundled dependency advisory"
+      ],
+      "tool_evidence": [],
+      "details": {
+        "Affected resource": "package-lock.json",
+        "Artifact SHA-256": "a061b0a5d1798cc2ee008d2b8786e852fff46baae1c8abcbbc8fd3230a9594e2",
+        "Assessment": "Potential vulnerability",
+        "Assessment basis": "A pattern or version match alone cannot establish active exposure or deployment impact.",
+        "CWE": "—",
+        "Category": "Dependency advisory",
+        "Evidence basis": "Affected package version",
+        "Evidence sources": "Bundled dependency advisory",
+        "Expected behavior": "Use a version outside the published affected range",
+        "Finding ID": "FG-b66724cb532bf5884a138b4e55f23b9b10130ced375a83168316f59dbfe31d30",
+        "Limitations": "The vulnerable component may be unreachable or patched locally.",
+        "Observation confidence": "2 / 3 · Evidence supports a condition requiring context",
+        "Observed behavior": "lodash 4.17.20 matches GHSA-35jh-r3h4-6jhm (< 4.17.21). Published advisory severity is high.",
+        "Potential impact": "The locked version matches the bundled advisory.",
+        "Rule ID": "GHSA-35jh-r3h4-6jhm",
+        "Rule revision": "ba5f8567e7c2ecd2945cf45e667189f0de5958ed2288fb880ea40cf781248ae7",
+        "Verification": "Unverified",
+        "Vulnerability severity": "Undetermined"
+      }
+    },
+    {
+      "id": "FG-4790feeee0e9f7cd4d1f5709aaae6d62e39ca44730a5241b778011c448a991f0",
+      "rule": "HDR-004",
+      "title": "Cross-site cookie is missing Secure",
+      "line": 0,
+      "occurrences": [
+        {
+          "id": "FG-4790feeee0e9f7cd4d1f5709aaae6d62e39ca44730a5241b778011c448a991f0",
+          "artifact": "checkout.har",
+          "sha256": "eb05f4be0b50e00f4781ec3d1e8036051c9ba06e80ffe602cc2b459efeaaa9a8"
+        }
+      ],
+      "classification": "Security misconfiguration",
+      "closed": false,
+      "assessment_basis": "The artifact records a configuration concern. Policy exceptions, usage and impact remain unresolved.",
+      "verification_state": "Informational",
+      "impact_verified": false,
+      "rule_priority": "Low",
+      "vulnerability_severity": null,
+      "manual_checklist": [
+        "Identify the approved run, supporting artifact digest and applicable policy. Record any missing evidence.",
+        "Confirm the recorded component's purpose, deployed settings and compensating controls with the identity owner. Omit tokens and cookie values.",
+        "Compare a documented control with two independent observations under the same preconditions. Retain redacted transcripts and describe the actual impact.",
+        "If evidence is incomplete, keep the item unverified. Record intentional behavior or duplicates separately."
+      ],
+      "operator_reproduction": null,
+      "duplicate_of": null,
+      "remediation": "If cross-site use is intended, serve over HTTPS and set Secure. Otherwise choose an appropriate SameSite policy.",
+      "evidence_sources": [
+        "Fieldglass"
+      ],
+      "tool_evidence": [],
+      "details": {
+        "Affected resource": "https://atlas.example/checkout",
+        "Artifact SHA-256": "eb05f4be0b50e00f4781ec3d1e8036051c9ba06e80ffe602cc2b459efeaaa9a8",
+        "Assessment": "Security misconfiguration",
+        "Assessment basis": "The artifact records a configuration concern. Policy exceptions, usage and impact remain unresolved.",
+        "CWE": "—",
+        "Capture evidence": "checkout.har · request/response entries 1",
+        "Category": "Cookie configuration",
+        "Evidence basis": "Response header evidence",
+        "Evidence sources": "Fieldglass",
+        "Expected behavior": "Emit cookie attributes accepted by the intended client",
+        "Finding ID": "FG-4790feeee0e9f7cd4d1f5709aaae6d62e39ca44730a5241b778011c448a991f0",
+        "Limitations": "Cookie purpose, browser version and impact are unknown.",
+        "Observation confidence": "3 / 3 · Observation about the supplied artifact",
+        "Observed behavior": "A Set-Cookie header at https://atlas.example/checkout specified SameSite=None without Secure. Cookie value withheld.",
+        "Potential impact": "The browser may reject this cookie.",
+        "Rule ID": "HDR-004",
+        "Rule revision": "ba5f8567e7c2ecd2945cf45e667189f0de5958ed2288fb880ea40cf781248ae7",
+        "Verification": "Unverified",
+        "Vulnerability severity": "Undetermined"
+      }
+    },
+    {
+      "id": "FG-c47d8fe795cb924d968ff242f424878a899d7c5d10a8c08d4006100c73594950",
+      "rule": "API-001",
+      "title": "Operation permits anonymous access in schema",
+      "line": 0,
+      "occurrences": [
+        {
+          "id": "FG-c47d8fe795cb924d968ff242f424878a899d7c5d10a8c08d4006100c73594950",
+          "artifact": "api.json",
+          "sha256": "6bea0f5cf8c01d2e9d88d80951390aee2403266e59bb17a3a1a1485fefa38d69"
+        }
+      ],
+      "classification": "Informational observation",
+      "closed": false,
+      "assessment_basis": "The declaration may be intentional. No runtime access decision is established.",
+      "verification_state": "Needs Manual Verification",
+      "impact_verified": false,
+      "rule_priority": "Low",
+      "vulnerability_severity": null,
+      "manual_checklist": [
+        "Identify the approved run, supporting artifact digest and applicable policy. Record any missing evidence.",
+        "Check the owner's policy and approved records for the role, authentication state, intended audience and sensitivity of the returned data. Public content and status codes alone establish no disclosure.",
+        "Compare a documented control with two independent observations under the same preconditions. Retain redacted transcripts and describe the actual impact.",
+        "If evidence is incomplete, keep the item unverified. Record intentional behavior or duplicates separately."
+      ],
+      "operator_reproduction": null,
+      "duplicate_of": null,
+      "remediation": "Confirm that anonymous access is intentional and that server-side policy matches the schema.",
+      "evidence_sources": [
+        "Fieldglass"
+      ],
+      "tool_evidence": [],
+      "details": {
+        "Affected resource": "api.json",
+        "Artifact SHA-256": "6bea0f5cf8c01d2e9d88d80951390aee2403266e59bb17a3a1a1485fefa38d69",
+        "Assessment": "Informational observation",
+        "Assessment basis": "The declaration may be intentional. No runtime access decision is established.",
+        "CWE": "CWE-862",
+        "Category": "Access control",
+        "Evidence basis": "API schema declaration",
+        "Evidence sources": "Fieldglass",
+        "Expected behavior": "Enforce the intended authorization policy",
+        "Finding ID": "FG-c47d8fe795cb924d968ff242f424878a899d7c5d10a8c08d4006100c73594950",
+        "Limitations": "Upstream guards and intentionally public operations may authorize access.",
+        "Observation confidence": "2 / 3 · Evidence supports a condition requiring context",
+        "Observed behavior": "GET /api/status overrides the schema's security requirement.",
+        "Potential impact": "The indicated local guard or schema permits a path without its expected check.",
+        "Rule ID": "API-001",
+        "Rule revision": "ba5f8567e7c2ecd2945cf45e667189f0de5958ed2288fb880ea40cf781248ae7",
+        "Verification": "Unverified",
+        "Vulnerability severity": "Undetermined"
+      }
+    },
+    {
+      "id": "FG-376c10f8c7c5d0b2a3ed43a34449b43ca8640a82b5131f1bcc57ab0a58b52d43",
+      "rule": "HTTP-001",
+      "title": "Server returned an error response",
+      "line": 0,
+      "occurrences": [
+        {
+          "id": "FG-376c10f8c7c5d0b2a3ed43a34449b43ca8640a82b5131f1bcc57ab0a58b52d43",
+          "artifact": "checkout.har",
+          "sha256": "eb05f4be0b50e00f4781ec3d1e8036051c9ba06e80ffe602cc2b459efeaaa9a8"
+        }
+      ],
+      "classification": "Informational observation",
+      "closed": false,
+      "assessment_basis": "A passive observation alone does not establish a policy violation or impact.",
+      "verification_state": "Informational",
+      "impact_verified": false,
+      "rule_priority": "Info",
+      "vulnerability_severity": null,
+      "manual_checklist": [
+        "Identify the approved run, supporting artifact digest and applicable policy. Record any missing evidence.",
+        "Check the applicable policy and whether the supplied artifact is complete, representative and in use.",
+        "Compare a documented control with two independent observations under the same preconditions. Retain redacted transcripts and describe the actual impact.",
+        "If evidence is incomplete, keep the item unverified. Record intentional behavior or duplicates separately."
+      ],
+      "operator_reproduction": null,
+      "duplicate_of": null,
+      "remediation": "Inspect the server or gateway logs for this request and verify the expected response.",
+      "evidence_sources": [
+        "Fieldglass"
+      ],
+      "tool_evidence": [],
+      "details": {
+        "Affected resource": "https://atlas.example/checkout",
+        "Artifact SHA-256": "eb05f4be0b50e00f4781ec3d1e8036051c9ba06e80ffe602cc2b459efeaaa9a8",
+        "Assessment": "Informational observation",
+        "Assessment basis": "A passive observation alone does not establish a policy violation or impact.",
+        "CWE": "—",
+        "Capture evidence": "checkout.har · request/response entries 1",
+        "Category": "Availability",
+        "Evidence basis": "Observed HTTP status",
+        "Evidence sources": "Fieldglass",
+        "Expected behavior": "Expected successful service response",
+        "Finding ID": "FG-376c10f8c7c5d0b2a3ed43a34449b43ca8640a82b5131f1bcc57ab0a58b52d43",
+        "Limitations": "An isolated error does not establish a security defect.",
+        "Observation confidence": "3 / 3 · Observation about the supplied artifact",
+        "Observed behavior": "GET https://atlas.example/checkout returned HTTP 503.",
+        "Potential impact": "An error occurred for this request.",
+        "Rule ID": "HTTP-001",
+        "Rule revision": "ba5f8567e7c2ecd2945cf45e667189f0de5958ed2288fb880ea40cf781248ae7",
+        "Verification": "Unverified",
+        "Vulnerability severity": "Undetermined"
+      }
+    },
+    {
+      "id": "FG-83453f590faeee94acddf3438abedc3001ecb8ca1e18a9853916e21735b5f483",
+      "rule": "HDR-001",
+      "title": "HTML response lacks an enforcing CSP header",
+      "line": 0,
+      "occurrences": [
+        {
+          "id": "FG-83453f590faeee94acddf3438abedc3001ecb8ca1e18a9853916e21735b5f483",
+          "artifact": "session.har",
+          "sha256": "9280ee5c3ff12dc5743601a82829acaf1c2e4ccf7e6ab2f507e73de1ecf57949"
+        }
+      ],
+      "classification": "Informational observation",
+      "closed": false,
+      "assessment_basis": "A passive observation alone does not establish a policy violation or impact.",
+      "verification_state": "Informational",
+      "impact_verified": false,
+      "rule_priority": "Low",
+      "vulnerability_severity": null,
+      "manual_checklist": [
+        "Identify the approved run, supporting artifact digest and applicable policy. Record any missing evidence.",
+        "Check the applicable policy and whether the supplied artifact is complete, representative and in use.",
+        "Compare a documented control with two independent observations under the same preconditions. Retain redacted transcripts and describe the actual impact.",
+        "If evidence is incomplete, keep the item unverified. Record intentional behavior or duplicates separately."
+      ],
+      "operator_reproduction": null,
+      "duplicate_of": null,
+      "remediation": "Review any document-level policy and deploy an appropriate Content-Security-Policy header.",
+      "evidence_sources": [
+        "Fieldglass"
+      ],
+      "tool_evidence": [],
+      "details": {
+        "Affected resource": "https://atlas.example/dashboard",
+        "Artifact SHA-256": "9280ee5c3ff12dc5743601a82829acaf1c2e4ccf7e6ab2f507e73de1ecf57949",
+        "Assessment": "Informational observation",
+        "Assessment basis": "A passive observation alone does not establish a policy violation or impact.",
+        "CWE": "—",
+        "Capture evidence": "session.har · request/response entries 2",
+        "Category": "Browser security policy",
+        "Evidence basis": "Response header evidence",
+        "Evidence sources": "Fieldglass",
+        "Expected behavior": "Deploy the intended response policy",
+        "Finding ID": "FG-83453f590faeee94acddf3438abedc3001ecb8ca1e18a9853916e21735b5f483",
+        "Limitations": "A capture may be sanitized. Application impact requires independent review.",
+        "Observation confidence": "3 / 3 · Observation about the supplied artifact",
+        "Observed behavior": "Captured HTTP 200 HTML response at https://atlas.example/dashboard has no enforcing CSP header.",
+        "Potential impact": "A browser hardening control may be absent or disabled.",
+        "Rule ID": "HDR-001",
+        "Rule revision": "ba5f8567e7c2ecd2945cf45e667189f0de5958ed2288fb880ea40cf781248ae7",
+        "Verification": "Unverified",
+        "Vulnerability severity": "Undetermined"
+      }
+    }
+  ],
+  "analysis_notices": [],
+  "excluded_artifacts": []
+}

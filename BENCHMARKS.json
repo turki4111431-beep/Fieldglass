@@ -1,0 +1,360 @@
+{
+  "build": "release",
+  "platform": "windows",
+  "arch": "x86_64",
+  "advisory_ranges": 204,
+  "accuracy": {
+    "corpus": "Hand-labeled synthetic cases. Each file/rule pair is one observation. This corpus is not an independent field evaluation.",
+    "cases": 78,
+    "exact_cases": 78,
+    "true_positives": 41,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "negative_control_files": 39,
+    "true_negative_files": 39,
+    "executed_rule_ids": [
+      "ACL-001",
+      "API-001",
+      "AUTH-001",
+      "CACHE-001",
+      "CFG-001",
+      "CORS-001",
+      "CORS-002",
+      "CSP-001",
+      "DOM-001",
+      "FORM-001",
+      "GHSA-35jh-r3h4-6jhm",
+      "GHSA-xvch-5gv4-984h",
+      "HDR-001",
+      "HDR-002",
+      "HDR-003",
+      "HDR-004",
+      "HDR-005",
+      "HDR-006",
+      "HTTP-001",
+      "MIX-001",
+      "SEC-001"
+    ],
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "by_rule_tp_fp_fn": {
+      "ACL-001": [
+        1,
+        0,
+        0
+      ],
+      "API-001": [
+        3,
+        0,
+        0
+      ],
+      "AUTH-001": [
+        2,
+        0,
+        0
+      ],
+      "CACHE-001": [
+        1,
+        0,
+        0
+      ],
+      "CFG-001": [
+        2,
+        0,
+        0
+      ],
+      "CORS-001": [
+        1,
+        0,
+        0
+      ],
+      "DOM-001": [
+        10,
+        0,
+        0
+      ],
+      "FORM-001": [
+        1,
+        0,
+        0
+      ],
+      "GHSA-35jh-r3h4-6jhm": [
+        1,
+        0,
+        0
+      ],
+      "GHSA-xvch-5gv4-984h": [
+        2,
+        0,
+        0
+      ],
+      "HDR-001": [
+        3,
+        0,
+        0
+      ],
+      "HDR-002": [
+        2,
+        0,
+        0
+      ],
+      "HDR-003": [
+        3,
+        0,
+        0
+      ],
+      "HDR-004": [
+        2,
+        0,
+        0
+      ],
+      "HDR-005": [
+        2,
+        0,
+        0
+      ],
+      "HDR-006": [
+        1,
+        0,
+        0
+      ],
+      "HTTP-001": [
+        2,
+        0,
+        0
+      ],
+      "SEC-001": [
+        2,
+        0,
+        0
+      ]
+    },
+    "differences": []
+  },
+  "performance": {
+    "method": "Wall-clock from scan entry through SQLite commit, five fresh app databases followed by unchanged rescans. OS file cache uncontrolled. Excludes fixture creation, DB initialization and UI rendering.",
+    "files": 256,
+    "bytes": 1347712,
+    "endpoints_per_file": 64,
+    "empty_cache_median_ms": 1431.6687,
+    "warm_cache_median_ms": 254.28040000000001,
+    "trials": [
+      {
+        "empty_cache_ms": 1439.135,
+        "warm_cache_ms": 262.4253,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1431.6687,
+        "warm_cache_ms": 253.92360000000002,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1434.6981999999998,
+        "warm_cache_ms": 246.7168,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1419.1615,
+        "warm_cache_ms": 255.6521,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1428.7808,
+        "warm_cache_ms": 254.28040000000001,
+        "cache_hits": 256
+      }
+    ]
+  },
+  "evidence_upgrade": {
+    "method": "Cold import with a fresh SQLite database per executable. Read saved coverage via a cached rescan. A parsed row includes a partial structural result. Rules are scored only on the frozen synthetic labels.",
+    "synthetic_cases": 13,
+    "corpus": "evidence-evaluation.json",
+    "tracked_rules": [
+      "SEC-001",
+      "HDR-007"
+    ],
+    "synthetic_baseline": {
+      "cold_import_ms": 62.88,
+      "imported": 13,
+      "metadata_analyzed": 12,
+      "failed": 1,
+      "skipped": 0,
+      "body_outcomes": {
+        "Analyzed body": 8,
+        "Cached representation unavailable": 1,
+        "Malformed structured content": 1,
+        "Missing response body": 1,
+        "Transport failure": 1,
+        "Unsupported content type": 1
+      },
+      "parsed_body_records": 8,
+      "parser_attempts": 9.0,
+      "parser_success_rate": 0.8888888888888888,
+      "recovered_cached_bodies": 0,
+      "parsed_bodies_per_import": 0.6153846153846154,
+      "findings": 3,
+      "executed_rules": 11,
+      "low_observations": 3,
+      "findings_with_capture_references": 3,
+      "diagnostic_causes": [
+        "HTTP parsing and body modules, No HTTP response (status 0), The capture contains no HTTP response. Record a completed request and retain its response.",
+        "JSON, Malformed structured content, Invalid JSON at line 1. A complete valid JSON representation is needed for structural and content rules.",
+        "MIME classification, Unsupported content type, Binary assets and unsupported media are retained as HTTP metadata. Supply a supported textual representation for body analysis.",
+        "Response body, Cached representation unavailable, Record a complete response with cache disabled. A 304 provides no body and no eligible prior representation matched.",
+        "Response body, Missing response body, Export a capture with response content. A body absent from the export cannot be reconstructed."
+      ],
+      "rule_scores": {
+        "true_positive": 1,
+        "false_positive": 2,
+        "false_negative": 1,
+        "true_negative": 22,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "false_positive_rate": 0.08333333333333333
+      }
+    },
+    "synthetic_candidate": {
+      "cold_import_ms": 67.32,
+      "imported": 13,
+      "metadata_analyzed": 12,
+      "failed": 1,
+      "skipped": 0,
+      "body_outcomes": {
+        "Analyzed body": 8,
+        "Cached representation unavailable": 1,
+        "Malformed structured content": 1,
+        "Missing response body": 1,
+        "Transport failure": 1,
+        "Unsupported content type": 1
+      },
+      "parsed_body_records": 8,
+      "parser_attempts": 9.0,
+      "parser_success_rate": 0.8888888888888888,
+      "recovered_cached_bodies": 0,
+      "parsed_bodies_per_import": 0.6153846153846154,
+      "findings": 2,
+      "executed_rules": 12,
+      "low_observations": 1,
+      "findings_with_capture_references": 2,
+      "diagnostic_causes": [
+        "HTTP parsing and body modules, No HTTP response (status 0), The capture contains no HTTP response. Record a completed request and retain its response.",
+        "JSON, Malformed structured content, Invalid JSON at line 1. A complete valid JSON representation is needed for structural and content rules.",
+        "MIME classification, Unsupported content type, Binary assets and unsupported media are retained as HTTP metadata. Supply a supported textual representation for body analysis.",
+        "Representation evidence, Cached representation unavailable, The response has no strong ETag. Last-Modified alone cannot establish byte identity. Export a complete authorized response with the browser cache disabled.",
+        "Response body, Missing response body, Export a capture with response content. A body absent from the export cannot be reconstructed."
+      ],
+      "rule_scores": {
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 24,
+        "precision": 1,
+        "recall": 1,
+        "false_positive_rate": 0
+      }
+    },
+    "authorized_capture_baseline": {
+      "cold_import_ms": 82.56,
+      "imported": 48,
+      "metadata_analyzed": 44,
+      "failed": 4,
+      "skipped": 0,
+      "body_outcomes": {
+        "Analyzed body": 6,
+        "Cached representation unavailable": 37,
+        "Transport failure": 4,
+        "Unsupported content type": 1
+      },
+      "parsed_body_records": 6,
+      "parser_attempts": 6.0,
+      "parser_success_rate": 1.0,
+      "recovered_cached_bodies": 0,
+      "parsed_bodies_per_import": 0.125,
+      "findings": 3,
+      "executed_rules": 13,
+      "low_observations": 3,
+      "findings_with_capture_references": 3,
+      "diagnostic_causes": [
+        "HTTP parsing and body modules, No HTTP response (status 0), The capture contains no HTTP response. Record a completed request and retain its response.",
+        "MIME classification, Unsupported content type, Binary assets and unsupported media are retained as HTTP metadata. Supply a supported textual representation for body analysis.",
+        "Response body, Cached representation unavailable, Record a complete response with cache disabled. A 304 provides no body and no eligible prior representation matched."
+      ]
+    },
+    "authorized_capture_candidate": {
+      "cold_import_ms": 86.06,
+      "imported": 48,
+      "metadata_analyzed": 44,
+      "failed": 4,
+      "skipped": 0,
+      "body_outcomes": {
+        "Analyzed body": 6,
+        "Cached representation unavailable": 37,
+        "Transport failure": 4,
+        "Unsupported content type": 1
+      },
+      "parsed_body_records": 6,
+      "parser_attempts": 6.0,
+      "parser_success_rate": 1.0,
+      "recovered_cached_bodies": 0,
+      "parsed_bodies_per_import": 0.125,
+      "findings": 3,
+      "executed_rules": 13,
+      "low_observations": 3,
+      "findings_with_capture_references": 3,
+      "diagnostic_causes": [
+        "HTTP parsing and body modules, No HTTP response (status 0), The capture contains no HTTP response. Record a completed request and retain its response.",
+        "MIME classification, Unsupported content type, Binary assets and unsupported media are retained as HTTP metadata. Supply a supported textual representation for body analysis.",
+        "Representation evidence, Cached representation unavailable, No earlier analyzed representation matches the exact URL, strong ETag and recorded Vary selectors. Export a complete authorized response with the browser cache disabled.",
+        "Representation evidence, Cached representation unavailable, The recorded request validator does not uniquely match the response ETag. Export a complete authorized response with the browser cache disabled.",
+        "Representation evidence, Cached representation unavailable, The response uses a weak, malformed or ambiguous ETag. Export a complete authorized response with the browser cache disabled."
+      ]
+    }
+  },
+  "quality_har": {
+    "bytes": 1073741824,
+    "body_budget_bytes": 1048576,
+    "elapsed_ms": 3606.36,
+    "peak_working_set_bytes": 9994240,
+    "peak_method": "Windows process lifetime PeakWorkingSet64 read at 20 ms intervals during cold import",
+    "coverage": {
+      "imported": 2,
+      "analyzed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "enumerated": true,
+      "bodies": {
+        "Analyzed body": 1,
+        "Body budget exceeded": 1
+      },
+      "modules": {
+        "HTTP response metadata": 2,
+        "JS": 1
+      },
+      "reasons": {},
+      "diagnostics": [
+        {
+          "first": 1,
+          "last": 1,
+          "resource": "https://fixture.invalid/oversized",
+          "status": 200,
+          "stage": "Response decoding",
+          "reason": "Body budget exceeded",
+          "recovery": "Raise the per-body budget or split the capture."
+        }
+      ],
+      "diagnostic_overflow": 0,
+      "preflight": {
+        "entries": 2,
+        "states": {
+          "Body exceeded retention budget": 1,
+          "Body field present": 1
+        }
+      }
+    },
+    "reopened_report": true,
+    "cached_rescan": true
+  },
+  "separate_evaluation": "EVALUATION.json"
+}

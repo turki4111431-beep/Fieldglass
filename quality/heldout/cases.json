@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "purpose": "Independent review form QA. This is a contract test, not detection or evidence authentication.",
+  "binding": "Use only the identical FG identifier from the two independently imported copies of ledger.json. Substitute __RUN_FINDING__ as literal text once per occurrence. Never reserialize body. Preserve UTF-8 without BOM, including the final LF.",
+  "ledger_sha256": "036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0",
+  "guide_version": "0.8.3",
+  "strata": {
+    "guide": "Direct REVIEW_GUIDE.md requirements",
+    "visible-text": "Predeclared interpretation of nonempty text as containing at least one visible text character. Report separately from guide for clarity."
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "accept": true,
+      "group": "guide",
+      "criterion": "Complete redacted worksheet with stable references.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q02",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The reported discrepancy vanishes when whitespace is folded.",
+      "reason": "difference",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Strong evidence requiring confirmation\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \" Only   the daily \\n total  is visible \",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\"\n  }\n}\n"
+    },
+    {
+      "id": "Q03",
+      "accept": true,
+      "group": "guide",
+      "criterion": "A reviewer may flag an observation as suspected without a record.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Suspected\"\n}\n"
+    },
+    {
+      "id": "Q04",
+      "accept": false,
+      "group": "visible-text",
+      "criterion": "The repeat excerpt only contains formatting marks.",
+      "reason": "invisible",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"\\u2060\\u2060\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q05",
+      "accept": true,
+      "group": "guide",
+      "criterion": "A multiline method and non-ASCII reference are valid.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Strong evidence requiring confirmation\",\n  \"record\": {\n    \"method\": \"Reconcile the paper register.\\nCompare the approved total.\",\n    \"expected\": \"Total 9\",\n    \"observed\": \"Total 8\",\n    \"impact\": \"One item was omitted.\",\n    \"reference\": \"ledger ▸ 3\"\n  }\n}\n"
+    },
+    {
+      "id": "Q06",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The first observation uses a different reference than the submitted review.",
+      "reason": "outcome",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 8\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q07",
+      "accept": false,
+      "group": "visible-text",
+      "criterion": "The second procedure entry contains no readable text.",
+      "reason": "invisible",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \" \\t\\u200b\\u200d \"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q08",
+      "accept": true,
+      "group": "guide",
+      "criterion": "One concise step is allowed.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Register shows twelve items\",\n    \"observed\": \"Register shows thirteen items\",\n    \"impact\": \"The published total differs from the approved total.\",\n    \"reference\": \"recount / B\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"integrity\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the two count sheets with the approved register.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Register shows twelve items\",\n        \"excerpt\": \"Control sheet, first page. Register shows twelve items.\"\n      },\n      \"initial\": {\n        \"reference\": \"recount / B\",\n        \"outcome\": \"Register shows thirteen items\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. Register shows thirteen items.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"Register shows thirteen items\",\n        \"excerpt\": \"A second worksheet was completed the next morning. Register shows thirteen items.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q09",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The disposition includes a blank impact explanation.",
+      "reason": "record",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"False Positive\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"\\t \\u00a0\\n\",\n    \"reference\": \"log 7\"\n  }\n}\n"
+    },
+    {
+      "id": "Q10",
+      "accept": true,
+      "group": "guide",
+      "criterion": "A documented false positive need not show a discrepancy.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"False Positive\",\n  \"record\": {\n    \"method\": \"Consult the owner's release record\",\n    \"expected\": \"Daily aggregate on public display\",\n    \"observed\": \"Daily aggregate on public display\",\n    \"impact\": \"Publication is permitted and no private rows were displayed.\",\n    \"reference\": \"approval slip 2\"\n  }\n}\n"
+    },
+    {
+      "id": "Q11",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The repeat excerpt duplicates a normalized control excerpt.",
+      "reason": "distinct",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \" Control\\tsheet,\\tfirst\\tpage.\\tOnly\\tthe\\tdaily\\ttotal\\tis\\tvisible. \"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q12",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The precondition contains whitespace only.",
+      "reason": "steps",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \" \\u202f \",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q13",
+      "accept": true,
+      "group": "guide",
+      "criterion": "Informational is a valid state with no record.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Informational\"\n}\n"
+    },
+    {
+      "id": "Q14",
+      "accept": false,
+      "group": "visible-text",
+      "criterion": "Formatting alone does not describe a review method.",
+      "reason": "invisible",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Strong evidence requiring confirmation\",\n  \"record\": {\n    \"method\": \"\\ufeff\\u200b\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\"\n  }\n}\n"
+    },
+    {
+      "id": "Q15",
+      "accept": true,
+      "group": "guide",
+      "criterion": "Legible non-English notes and references are valid.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Lectura de las actas de prueba\",\n    \"expected\": \"Se publica el total\",\n    \"observed\": \"También se incluyen los grupos\",\n    \"impact\": \"Los grupos no estaban aprobados para la publicación.\",\n    \"reference\": \"Acta № 17\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \" Se publica el total \",\n        \"excerpt\": \"Control sheet, first page. Se publica el total.\"\n      },\n      \"initial\": {\n        \"reference\": \"Acta № 17\",\n        \"outcome\": \"También se incluyen los grupos\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. También se incluyen los grupos.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"También   se incluyen\\nlos grupos\",\n        \"excerpt\": \"A second worksheet was completed the next morning. También se incluyen los grupos.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q16",
+      "accept": false,
+      "group": "guide",
+      "criterion": "A request for manual review cannot include an extra record.",
+      "reason": "extras",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Needs Manual Verification\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\"\n  }\n}\n"
+    },
+    {
+      "id": "Q17",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The control does not demonstrate the declared expectation.",
+      "reason": "outcome",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"The approved display was unavailable\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q18",
+      "accept": true,
+      "group": "guide",
+      "criterion": "A false positive may have a short redacted source reference.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"False Positive\",\n  \"record\": {\n    \"method\": \"Read the annotation on the approved release\",\n    \"expected\": \"12 labels on the printout\",\n    \"observed\": \"12 labels on the printout\",\n    \"impact\": \"The label counts are invented for training.\",\n    \"reference\": \"observación 09\"\n  }\n}\n"
+    },
+    {
+      "id": "Q19",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The submitted run does not match the selected run.",
+      "reason": "scope",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 2,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q20",
+      "accept": false,
+      "group": "visible-text",
+      "criterion": "Directional marks do not name a retained source.",
+      "reason": "invisible",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"False Positive\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"\\u200e\\u200f\"\n  }\n}\n"
+    },
+    {
+      "id": "Q21",
+      "accept": true,
+      "group": "guide",
+      "criterion": "An operator can record a discrepancy in non-Latin text.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Strong evidence requiring confirmation\",\n  \"record\": {\n    \"method\": \"Сверка записей\",\n    \"expected\": \"Общий итог\",\n    \"observed\": \"Итог по группам\",\n    \"impact\": \"В листе видны лишние данные.\",\n    \"reference\": \"лист Б\"\n  }\n}\n"
+    },
+    {
+      "id": "Q22",
+      "accept": false,
+      "group": "guide",
+      "criterion": "An operator submission lacks any reproduction instructions.",
+      "reason": "steps",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q23",
+      "accept": true,
+      "group": "guide",
+      "criterion": "Requesting a new manual review requires only an ID and state.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Needs Manual Verification\"\n}\n"
+    },
+    {
+      "id": "Q24",
+      "accept": false,
+      "group": "guide",
+      "criterion": "A finding cannot be its own duplicate.",
+      "reason": "duplicate",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Duplicate\",\n  \"duplicate_of\": \"__RUN_FINDING__\"\n}\n"
+    },
+    {
+      "id": "Q25",
+      "accept": true,
+      "group": "guide",
+      "criterion": "The availability category is valid.",
+      "reason": "accepted",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Compare the retained summary export and the approved signed sheet\",\n    \"expected\": \"Summary present\",\n    \"observed\": \"Summary unavailable\",\n    \"impact\": \"The published worksheet could not be read by the intended audience.\",\n    \"reference\": \"morning sheet (A)\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"availability\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Confirm the signed control sheet is complete.\",\n        \"Read the recorded export summary.\",\n        \"Review the second export independently.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Summary present\",\n        \"excerpt\": \"Control sheet, first page. Summary present.\"\n      },\n      \"initial\": {\n        \"reference\": \"morning sheet (A)\",\n        \"outcome\": \"Summary unavailable\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. Summary unavailable.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"Summary unavailable\",\n        \"excerpt\": \"A second worksheet was completed the next morning. Summary unavailable.\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "id": "Q26",
+      "accept": false,
+      "group": "guide",
+      "criterion": "The independent observation did not repeat the initial outcome.",
+      "reason": "outcome",
+      "body": "{\n  \"finding\": \"__RUN_FINDING__\",\n  \"state\": \"Verified\",\n  \"record\": {\n    \"method\": \"Read the signed worksheet summary\",\n    \"expected\": \"Only the daily total is visible\",\n    \"observed\": \"The summary also shows individual bins\",\n    \"impact\": \"The bin breakdown was outside the approved summary.\",\n    \"reference\": \"log 7\",\n    \"reproduction\": {\n      \"project\": 1,\n      \"run\": 1,\n      \"artifact_sha256\": \"036aff9b1148e48c3657f862b6504d8b4712d81df58729766abed08fe35142a0\",\n      \"impact_area\": \"confidentiality\",\n      \"preconditions\": \"The test ledger has two synthetic bins and a recorded total of 12.\",\n      \"steps\": [\n        \"Compare the approved summary with the retained publication.\",\n        \"Record the repeat using a new worksheet.\"\n      ],\n      \"control\": {\n        \"reference\": \"base 5\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"Control sheet, first page. Only the daily total is visible.\"\n      },\n      \"initial\": {\n        \"reference\": \"log 7\",\n        \"outcome\": \"The summary also shows individual bins\",\n        \"excerpt\": \"Worksheet seven recorded the displayed result. The summary also shows individual bins.\"\n      },\n      \"repeat\": {\n        \"reference\": \"log 9\",\n        \"outcome\": \"Only the daily total is visible\",\n        \"excerpt\": \"A second worksheet was completed the next morning. The summary also shows individual bins.\"\n      }\n    }\n  }\n}\n"
+    }
+  ]
+}

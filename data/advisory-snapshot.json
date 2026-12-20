@@ -1,0 +1,8 @@
+{
+  "ecosystem": "npm",
+  "source": "https://api.github.com/advisories",
+  "captured_on": "2026-12-08",
+  "sha256": "29edadfd13f603783c3b6031c20014a0187a0b2cfe082ba56bb554468b65cda1",
+  "ranges": 204,
+  "provenance": "Original Fieldglass GitHub Advisory Database extract committed on 2026-12-08. Coverage is bounded to the selected entries."
+}

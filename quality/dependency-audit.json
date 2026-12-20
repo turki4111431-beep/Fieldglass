@@ -1,0 +1,127 @@
+{
+  "command": "cargo audit --db <pinned-rustsec> --no-fetch --no-yanked --json",
+  "tool": "cargo-audit 0.23.0",
+  "advisory_database": "https://github.com/RustSec/advisory-db",
+  "commit": "c5d0516f42507460e57f18636b3dccc07e4344cb",
+  "advisories": 1663,
+  "limitations": "Lockfile advisory matches only. Excludes yanked versions, source review, sandbox guarantees and optional binaries. Local path overrides need separate review.",
+  "0.8.3": {
+    "lock_sha256": "220aa3c96da19e16291e3e6f7098a3fa560f12b05aa77a6cbc55cd858a92cd10",
+    "packages": 652,
+    "vulnerabilities": 0,
+    "unmaintained": [
+      {
+        "package": "async-std",
+        "version": "1.13.2",
+        "advisory": "RUSTSEC-2025-0052"
+      },
+      {
+        "package": "instant",
+        "version": "0.1.13",
+        "advisory": "RUSTSEC-2024-0384"
+      },
+      {
+        "package": "paste",
+        "version": "1.0.15",
+        "advisory": "RUSTSEC-2024-0436"
+      },
+      {
+        "package": "pin-utils",
+        "version": "0.1.1",
+        "advisory": "RUSTSEC-2026-0441"
+      },
+      {
+        "package": "proc-macro-error2",
+        "version": "2.0.1",
+        "advisory": "RUSTSEC-2026-0173"
+      },
+      {
+        "package": "rustls-pemfile",
+        "version": "2.2.0",
+        "advisory": "RUSTSEC-2025-0134"
+      },
+      {
+        "package": "rustybuzz",
+        "version": "0.20.1",
+        "advisory": "RUSTSEC-2026-0206"
+      },
+      {
+        "package": "ttf-parser",
+        "version": "0.25.1",
+        "advisory": "RUSTSEC-2026-0192"
+      },
+      {
+        "package": "zbus_names",
+        "version": "4.3.5",
+        "advisory": "RUSTSEC-2026-0371"
+      },
+      {
+        "package": "zvariant",
+        "version": "5.15.1",
+        "advisory": "RUSTSEC-2026-0370"
+      },
+      {
+        "package": "zvariant_derive",
+        "version": "5.15.1",
+        "advisory": "RUSTSEC-2026-0372"
+      }
+    ]
+  },
+  "0.8.4": {
+    "lock_sha256": "dc6ed1ff3f20d550e5eb8105ccb855c029a5a100328a7eede987591e7cec609a",
+    "packages": 650,
+    "vulnerabilities": 0,
+    "unmaintained": [
+      {
+        "package": "async-std",
+        "version": "1.13.2",
+        "advisory": "RUSTSEC-2025-0052"
+      },
+      {
+        "package": "instant",
+        "version": "0.1.13",
+        "advisory": "RUSTSEC-2024-0384"
+      },
+      {
+        "package": "paste",
+        "version": "1.0.15",
+        "advisory": "RUSTSEC-2024-0436"
+      },
+      {
+        "package": "pin-utils",
+        "version": "0.1.1",
+        "advisory": "RUSTSEC-2026-0441"
+      },
+      {
+        "package": "rustls-pemfile",
+        "version": "2.2.0",
+        "advisory": "RUSTSEC-2025-0134"
+      },
+      {
+        "package": "rustybuzz",
+        "version": "0.20.1",
+        "advisory": "RUSTSEC-2026-0206"
+      },
+      {
+        "package": "ttf-parser",
+        "version": "0.25.1",
+        "advisory": "RUSTSEC-2026-0192"
+      },
+      {
+        "package": "zbus_names",
+        "version": "4.3.5",
+        "advisory": "RUSTSEC-2026-0371"
+      },
+      {
+        "package": "zvariant",
+        "version": "5.15.1",
+        "advisory": "RUSTSEC-2026-0370"
+      },
+      {
+        "package": "zvariant_derive",
+        "version": "5.15.1",
+        "advisory": "RUSTSEC-2026-0372"
+      }
+    ]
+  }
+}

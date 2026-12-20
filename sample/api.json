@@ -1,0 +1,1 @@
+{"openapi":"3.0.3","info":{"title":"Atlas sample","version":"1.0"},"security":[{"session":[]}],"paths":{"/api/account":{"get":{"responses":{"200":{"description":"Account"}}}},"/api/status":{"get":{"security":[],"responses":{"200":{"description":"Public status"}}}}},"components":{"securitySchemes":{"session":{"type":"http","scheme":"bearer"}}}}

@@ -1,0 +1,1 @@
+{"rules":[{"id":"EXT-DEBUG","file":"service.json","pointer":"/production/debug","equals":true,"title":"Production debug mode enabled","fix":"Disable debug output in the production configuration.","severity":"Medium"}]}

@@ -1,0 +1,560 @@
+[
+  {
+    "id": "unguarded-callback",
+    "kind": "JS",
+    "input": "function requireAdmin(req,res,next){ return next(); }",
+    "expected": [
+      "ACL-001"
+    ]
+  },
+  {
+    "id": "guard-with-check",
+    "kind": "JS",
+    "input": "function requireAdmin(req,res,next){if(req.user.admin){return next();}return res.end();}",
+    "expected": []
+  },
+  {
+    "id": "last-option-wins",
+    "kind": "JS",
+    "input": "jwt.verify(t,k,{ignoreExpiration:true,ignoreExpiration:false});",
+    "expected": []
+  },
+  {
+    "id": "direct",
+    "kind": "JS",
+    "input": "view.innerHTML=location.search;",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "alias",
+    "kind": "JS",
+    "input": "const v=location.hash; let y=v; box.outerHTML=y;",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "concatenation",
+    "kind": "JS",
+    "input": "box.innerHTML='Label '+window.location.href;",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "safe-text",
+    "kind": "JS",
+    "input": "box.textContent=location.search;",
+    "expected": []
+  },
+  {
+    "id": "overwrite",
+    "kind": "JS",
+    "input": "let v=location.search;v='known';box.innerHTML=v;",
+    "expected": []
+  },
+  {
+    "id": "sanitizer",
+    "kind": "JS",
+    "input": "box.innerHTML=DOMPurify.sanitize(location.hash);",
+    "expected": []
+  },
+  {
+    "id": "comment",
+    "kind": "JS",
+    "input": "// box.innerHTML=location.hash;\nconst v='hello';",
+    "expected": []
+  },
+  {
+    "id": "isolated",
+    "kind": "JS",
+    "input": "function a(){const v=location.hash;}function b(){box.innerHTML=v;}",
+    "expected": []
+  },
+  {
+    "id": "param-shadow",
+    "kind": "JS",
+    "input": "function render(location){box.innerHTML=location.hash;}",
+    "expected": []
+  },
+  {
+    "id": "conditional",
+    "kind": "JS",
+    "input": "let v='';if(flag){v=location.search;}box.innerHTML=v;",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "helper",
+    "kind": "JS",
+    "input": "function suffix(){return location.hash;}box.innerHTML=suffix();",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "typed",
+    "kind": "TS",
+    "input": "function render(el:HTMLElement){const v:string=window.location.hash;el.innerHTML=v;}",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "no-expiry",
+    "kind": "JS",
+    "input": "jwt.verify(value,key,{ignoreExpiration:true});",
+    "expected": [
+      "AUTH-001"
+    ]
+  },
+  {
+    "id": "expiry-on",
+    "kind": "JS",
+    "input": "jwt.verify(value,key,{ignoreExpiration:false});",
+    "expected": []
+  },
+  {
+    "id": "empty-options",
+    "kind": "JS",
+    "input": "jwt.verify(value,key,{});",
+    "expected": []
+  },
+  {
+    "id": "other-call",
+    "kind": "JS",
+    "input": "metrics.verify(value,key,{ignoreExpiration:true});",
+    "expected": []
+  },
+  {
+    "id": "bracket",
+    "kind": "JS",
+    "input": "jwt['verify'](value,key,{ignoreExpiration:true});",
+    "expected": [
+      "AUTH-001"
+    ]
+  },
+  {
+    "id": "inherit",
+    "kind": "JSON",
+    "input": "{\"openapi\":\"3.1.0\",\"security\":[{\"session\":[]}],\"paths\":{\"/account\":{\"get\":{}}}}",
+    "expected": []
+  },
+  {
+    "id": "anonymous",
+    "kind": "JSON",
+    "input": "{\"openapi\":\"3.1.0\",\"security\":[{\"session\":[]}],\"paths\":{\"/account\":{\"get\":{\"security\":[]}}}}",
+    "expected": [
+      "API-001"
+    ]
+  },
+  {
+    "id": "anonymous-alternative",
+    "kind": "JSON",
+    "input": "{\"openapi\":\"3.1.0\",\"security\":[{\"session\":[]}],\"paths\":{\"/account\":{\"get\":{\"security\":[{},{\"bearer\":[]}]}}}}",
+    "expected": [
+      "API-001"
+    ]
+  },
+  {
+    "id": "public-global",
+    "kind": "JSON",
+    "input": "{\"openapi\":\"3.1.0\",\"security\":[],\"paths\":{\"/account\":{\"get\":{\"security\":[]}}}}",
+    "expected": []
+  },
+  {
+    "id": "mandatory",
+    "kind": "JSON",
+    "input": "{\"openapi\":\"3.1.0\",\"security\":[{\"session\":[]}],\"paths\":{\"/account\":{\"get\":{\"security\":[{\"oauth\":[\"read\"]}]}}}}",
+    "expected": []
+  },
+  {
+    "id": "root-read",
+    "kind": "JSON",
+    "input": "{\"rules\":{\".read\":true,\".write\":false}}",
+    "expected": [
+      "CFG-001"
+    ]
+  },
+  {
+    "id": "root-write",
+    "kind": "JSON",
+    "input": "{\"rules\":{\".read\":false,\".write\":\"true\"}}",
+    "expected": [
+      "CFG-001"
+    ]
+  },
+  {
+    "id": "root-secure",
+    "kind": "JSON",
+    "input": "{\"rules\":{\".read\":false,\".write\":false}}",
+    "expected": []
+  },
+  {
+    "id": "conditional-access",
+    "kind": "JSON",
+    "input": "{\"rules\":{\".read\":\"auth != null\",\".write\":false}}",
+    "expected": []
+  },
+  {
+    "id": "lodash-old",
+    "kind": "NPM",
+    "input": "{\"packages\":{\"node_modules/lodash\":{\"version\":\"4.17.20\"}}}",
+    "expected": [
+      "GHSA-35jh-r3h4-6jhm"
+    ]
+  },
+  {
+    "id": "lodash-fixed",
+    "kind": "NPM",
+    "input": "{\"packages\":{\"node_modules/lodash\":{\"version\":\"4.17.21\"}}}",
+    "expected": []
+  },
+  {
+    "id": "minimist-old",
+    "kind": "NPM",
+    "input": "{\"packages\":{\"node_modules/minimist\":{\"version\":\"0.2.3\"}}}",
+    "expected": [
+      "GHSA-xvch-5gv4-984h"
+    ]
+  },
+  {
+    "id": "minimist-legacy-fixed",
+    "kind": "NPM",
+    "input": "{\"packages\":{\"node_modules/minimist\":{\"version\":\"0.2.4\"}}}",
+    "expected": []
+  },
+  {
+    "id": "minimist-new-old",
+    "kind": "NPM",
+    "input": "{\"packages\":{\"node_modules/minimist\":{\"version\":\"1.2.5\"}}}",
+    "expected": [
+      "GHSA-xvch-5gv4-984h"
+    ]
+  },
+  {
+    "id": "minimist-new",
+    "kind": "NPM",
+    "input": "{\"packages\":{\"node_modules/minimist\":{\"version\":\"1.2.6\"}}}",
+    "expected": []
+  },
+  {
+    "id": "headers-present",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/doc\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "missing-csp",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/doc\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}]}}]}}",
+    "expected": [
+      "HDR-001"
+    ]
+  },
+  {
+    "id": "missing-nosniff",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/doc\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"}]}}]}}",
+    "expected": [
+      "HDR-002"
+    ]
+  },
+  {
+    "id": "json-response",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/doc\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"application/json\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "empty-response",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/doc\",\"method\":\"GET\"},\"response\":{\"status\":204,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "report-only",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/doc\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy-Report-Only\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}]}}]}}",
+    "expected": [
+      "HDR-001"
+    ]
+  },
+  {
+    "id": "key-boundary",
+    "kind": "TEXT",
+    "input": "-----BEGIN PRIVATE KEY-----",
+    "expected": [
+      "SEC-001"
+    ]
+  },
+  {
+    "id": "public-key",
+    "kind": "TEXT",
+    "input": "-----BEGIN PUBLIC KEY-----",
+    "expected": []
+  },
+  {
+    "id": "synthetic-token",
+    "kind": "TEXT",
+    "input": "credential=ghp_ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+    "expected": [
+      "SEC-001"
+    ]
+  },
+  {
+    "id": "reference-only",
+    "kind": "TEXT",
+    "input": "credential=${GITHUB_TOKEN}",
+    "expected": []
+  },
+  {
+    "id": "mapped-typescript",
+    "kind": "MAP",
+    "input": "{\"version\":3,\"sources\":[\"form.ts\"],\"sourcesContent\":[\"box.innerHTML=location.search;\"]}",
+    "expected": [
+      "DOM-001"
+    ]
+  },
+  {
+    "id": "external-map-reference",
+    "kind": "MAP",
+    "input": "{\"version\":3,\"sources\":[\"https://fixture.example/file.ts\"]}",
+    "expected": []
+  },
+  {
+    "id": "server-error",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"method\":\"GET\",\"url\":\"https://fixture.example/account\"},\"response\":{\"status\":502,\"headers\":[]}}]}}",
+    "expected": [
+      "HTTP-001"
+    ]
+  },
+  {
+    "id": "cookie-none-insecure",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"method\":\"GET\",\"url\":\"https://fixture.example/account\"},\"response\":{\"status\":302,\"headers\":[{\"name\":\"Set-Cookie\",\"value\":\"example=fixture; SameSite=None\"}]}}]}}",
+    "expected": [
+      "HDR-004"
+    ]
+  },
+  {
+    "id": "host-cookie-domain",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"method\":\"GET\",\"url\":\"https://fixture.example/account\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Set-Cookie\",\"value\":\"__Host-example=fixture; Domain=fixture.example; Path=/; Secure\"}]}}]}}",
+    "expected": [
+      "HDR-005"
+    ]
+  },
+  {
+    "id": "cookie-standard",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"method\":\"GET\",\"url\":\"https://fixture.example/account\"},\"response\":{\"status\":302,\"headers\":[{\"name\":\"Set-Cookie\",\"value\":\"__Host-example=fixture; SameSite=None; Secure; Path=/\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "hsts-disabled",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"method\":\"GET\",\"url\":\"https://fixture.example/account\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"},{\"name\":\"Strict-Transport-Security\",\"value\":\"max-age=0\"}]}}]}}",
+    "expected": [
+      "HDR-003"
+    ]
+  },
+  {
+    "id": "secure-prefix-without-flag",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Set-Cookie\",\"value\":\"__Secure-example=fixture; Path=/\"}]}}]}}",
+    "expected": [
+      "HDR-006"
+    ]
+  },
+  {
+    "id": "secure-prefix-with-flag",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Set-Cookie\",\"value\":\"__Secure-example=fixture; Secure\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "ambiguous-document-type",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Type\",\"value\":\"application/json\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "xhtml-document",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"application/xhtml+xml\"}]}}]}}",
+    "expected": [
+      "HDR-001",
+      "HDR-002"
+    ]
+  },
+  {
+    "id": "hsts-on-redirect",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":302,\"headers\":[{\"name\":\"Strict-Transport-Security\",\"value\":\"max-age=\\\"00\\\"\"}]}}]}}",
+    "expected": [
+      "HDR-003"
+    ]
+  },
+  {
+    "id": "duplicate-hsts-maxage",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Strict-Transport-Security\",\"value\":\"max-age=0; max-age=300\"}]}}]}}",
+    "expected": []
+  },
+  {
+    "id": "duplicate-hsts-first-effective",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Strict-Transport-Security\",\"value\":\"max-age=0\"},{\"name\":\"Strict-Transport-Security\",\"value\":\"max-age=3600\"}]}}]}}",
+    "expected": [
+      "HDR-003"
+    ]
+  },
+  {
+    "id": "double-cookie-violation",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://owned.example/\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Set-Cookie\",\"value\":\"__Host-example=fixture; SameSite=None\"}]}}]}}",
+    "expected": [
+      "HDR-004",
+      "HDR-005"
+    ]
+  },
+  {
+    "id": "false-branch",
+    "kind": "JS",
+    "input": "let v=''; if(false){v=location.hash;} box.innerHTML=v;",
+    "expected": []
+  },
+  {
+    "id": "branch-sanitized-both-arms",
+    "kind": "JS",
+    "input": "let v=location.hash; if(flag){v='a'}else{v='b'} box.innerHTML=v;",
+    "expected": []
+  },
+  {
+    "id": "lexical-scope-isolation",
+    "kind": "JS",
+    "input": "let v=''; if(flag){let v=location.hash;}box.innerHTML=v;",
+    "expected": []
+  },
+  {
+    "id": "helper-reassigned",
+    "kind": "JS",
+    "input": "function suffix(){return location.hash;}suffix=()=>'';box.innerHTML=suffix();",
+    "expected": []
+  },
+  {
+    "id": "helper-hoisted-override",
+    "kind": "JS",
+    "input": "function suffix(){return location.hash;}box.innerHTML=suffix();function suffix(){return 'fixed';}",
+    "expected": []
+  },
+  {
+    "id": "lexical-shadow-after-use",
+    "kind": "JS",
+    "input": "function render(){box.innerHTML=location.hash; let location;}",
+    "expected": []
+  },
+  {
+    "id": "schema-local-path-reference",
+    "kind": "JSON",
+    "input": "{\"openapi\":\"3.1.0\",\"security\":[{\"token\":[]}],\"paths\":{\"/status\":{\"$ref\":\"#/components/pathItems/status\"}},\"components\":{\"pathItems\":{\"status\":{\"get\":{\"security\":[]}}}}}",
+    "expected": [
+      "API-001"
+    ]
+  },
+  {
+    "id": "interim-burp-response",
+    "kind": "XML",
+    "input": "<items><item><url>https://owned.example/status</url><response><![CDATA[HTTP/1.1 103 Early Hints\n\nHTTP/1.1 503 Unavailable\nContent-Length: 0\n\n]]></response></item></items>",
+    "expected": [
+      "HTTP-001"
+    ]
+  },
+  {
+    "id": "html-password-transport",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/auth\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}],\"content\":{\"mimeType\":\"text/html\",\"text\":\"<form action='http://example.test/login'><input type=password name=pw></form>\"}}}]}}",
+    "expected": [
+      "FORM-001"
+    ],
+    "quality": true
+  },
+  {
+    "id": "html-password-https",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/auth\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}],\"content\":{\"mimeType\":\"text/html\",\"text\":\"<form action='https://example.test/login'><input type=password name=pw></form>\"}}}]}}",
+    "expected": [],
+    "quality": true
+  },
+  {
+    "id": "capture-inline-code",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/js\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}],\"content\":{\"mimeType\":\"text/html\",\"text\":\"<script>box.innerHTML=location.hash</script>\"}}}]}}",
+    "expected": [
+      "DOM-001"
+    ],
+    "quality": true
+  },
+  {
+    "id": "inert-script",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/data\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Content-Type\",\"value\":\"text/html\"},{\"name\":\"Content-Security-Policy\",\"value\":\"default-src 'self'\"},{\"name\":\"X-Content-Type-Options\",\"value\":\"nosniff\"}],\"content\":{\"mimeType\":\"text/html\",\"text\":\"<script type='application/json'>\\\"box.innerHTML=location.hash\\\"</script>\"}}}]}}",
+    "expected": [],
+    "quality": true
+  },
+  {
+    "id": "template-flow",
+    "kind": "JS",
+    "input": "let s=`Value ${location.search}`; box.innerHTML=s;",
+    "expected": [
+      "DOM-001"
+    ],
+    "quality": true
+  },
+  {
+    "id": "safe-template",
+    "kind": "JS",
+    "input": "let s=`Value ${location.search}`; box.textContent=s;",
+    "expected": [],
+    "quality": true
+  },
+  {
+    "id": "bracket-source",
+    "kind": "JS",
+    "input": "box.innerHTML=location['hash'];",
+    "expected": [
+      "DOM-001"
+    ],
+    "quality": true
+  },
+  {
+    "id": "private-cache-control",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/a\",\"method\":\"GET\",\"headers\":[{\"name\":\"Cookie\",\"value\":\"example=example\"}]},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Cache-Control\",\"value\":\"private, no-store\"}],\"content\":{\"mimeType\":\"application/json\",\"text\":\"{}\"}}}]}}",
+    "expected": [],
+    "quality": true
+  },
+  {
+    "id": "public-cache-credential",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/a\",\"method\":\"GET\",\"headers\":[{\"name\":\"Cookie\",\"value\":\"example=example\"}]},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Cache-Control\",\"value\":\"public\"}],\"content\":{\"mimeType\":\"application/json\",\"text\":\"{}\"}}}]}}",
+    "expected": [
+      "CACHE-001"
+    ],
+    "quality": true
+  },
+  {
+    "id": "cors-wildcard-credentials",
+    "kind": "HAR",
+    "input": "{\"log\":{\"entries\":[{\"request\":{\"url\":\"https://fixture.example/a\",\"method\":\"GET\"},\"response\":{\"status\":200,\"headers\":[{\"name\":\"Access-Control-Allow-Origin\",\"value\":\"*\"},{\"name\":\"Access-Control-Allow-Credentials\",\"value\":\"true\"}],\"content\":{\"mimeType\":\"application/json\",\"text\":\"{}\"}}}]}}",
+    "expected": [
+      "CORS-001"
+    ],
+    "quality": true
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "version": "0.8.4",
+  "assets": 3000,
+  "rendered_bytes": 8888448,
+  "timings_us": [
+    98161,
+    97367,
+    93961,
+    95831,
+    94427
+  ],
+  "median_us": 95831,
+  "method": "In-memory report::json for 3000 distinct local observations, including grouping, assessment and rendering. One warm-up and five samples. Output validation runs outside the timed interval."
+}

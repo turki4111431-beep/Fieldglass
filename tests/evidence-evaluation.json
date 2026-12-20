@@ -1,0 +1,91 @@
+[
+  {
+    "id": "public",
+    "mime": "application/json",
+    "body": "{\"apiKey\":\"AIzaPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\",\"authDomain\":\"fixture.firebaseapp.com\",\"projectId\":\"fixture\"}",
+    "expected": []
+  },
+  {
+    "id": "telemetry",
+    "mime": "application/json",
+    "body": "{\"measurementId\":\"G-ABC123XYZ\"}",
+    "expected": []
+  },
+  {
+    "id": "explicit-sample",
+    "mime": "application/json",
+    "body": "{\"exampleToken\":\"ghp_ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\"}",
+    "expected": []
+  },
+  {
+    "id": "documented-example",
+    "mime": "application/json",
+    "body": "{\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\"}",
+    "expected": []
+  },
+  {
+    "id": "placeholder",
+    "mime": "application/json",
+    "body": "{\"password\":\"YOUR_PASSWORD\"}",
+    "expected": []
+  },
+  {
+    "id": "opaque",
+    "mime": "application/json",
+    "body": "{\"sampleSecret\":\"ghp_Ab1Cd2Ef3Gh4Ij5Kl6Mn7Op8Qr9St0UvWxyZ\"}",
+    "expected": [
+      "SEC-001"
+    ]
+  },
+  {
+    "id": "referrer-policy",
+    "mime": "text/html",
+    "body": "<html><p>Fixture</p></html>",
+    "headers": {
+      "Referrer-Policy": "unsafe-url",
+      "Content-Security-Policy": "default-src 'self'"
+    },
+    "expected": [
+      "HDR-007"
+    ]
+  },
+  {
+    "id": "secure-policy",
+    "mime": "text/html",
+    "body": "<html><p>Fixture</p></html>",
+    "headers": {
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'self'"
+    },
+    "expected": []
+  },
+  {
+    "id": "missing",
+    "mime": "application/json",
+    "expected": []
+  },
+  {
+    "id": "cached",
+    "status": 304,
+    "mime": "application/json",
+    "expected": []
+  },
+  {
+    "id": "failed-transport",
+    "status": 0,
+    "mime": "",
+    "expected": []
+  },
+  {
+    "id": "unsupported",
+    "mime": "image/png",
+    "body": "fixture",
+    "expected": []
+  },
+  {
+    "id": "malformed",
+    "mime": "application/json",
+    "body": "{",
+    "expected": []
+  }
+]

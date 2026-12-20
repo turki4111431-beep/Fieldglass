@@ -1,0 +1,47 @@
+{
+  "version": "0.7.0",
+  "baseline": "41df2fa",
+  "status": "Windows release verified",
+  "completed": [
+    "Run 91 read-only inspection and identical offline replay",
+    "Streaming preflight and conservative Vary/validator/coding matching",
+    "Separate evidence denominators and JSON export",
+    "Contextual redacted credential classification and passive referrer header rule",
+    "68 release tests, formatting, strict Clippy, locked builds, pinned parser controls and 1 GiB replay"
+  ],
+  "measured": {
+    "run_91": {
+      "imported": 48,
+      "metadata_analyzed": 44,
+      "transport_failures": 4,
+      "unmatched_304": 37,
+      "analyzed_bodies": 6,
+      "unsupported": 1,
+      "executed_rules": 13,
+      "low_priority_observations": 3,
+      "operator_verified": 0
+    },
+    "controls": {
+      "cases": 13,
+      "tracked_rules": 2,
+      "baseline_tp": 1,
+      "baseline_fp": 2,
+      "baseline_fn": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24
+    },
+    "stress": {
+      "bytes": 1073741824,
+      "elapsed_ms": 3606.36,
+      "peak_working_set_bytes": 9994240
+    }
+  },
+  "remaining": [
+    "Cross-capture representation recovery unavailable; only eligible earlier responses in the same capture are reused.",
+    "Binary formats and incomplete byte ranges remain metadata-only.",
+    "Evidence establishes passive observations; runtime vulnerability accuracy remains unmeasured."
+  ],
+  "next_task": "Implement optional explicitly authorized companion-capture recovery with provenance and conservative representation identity checks."
+}

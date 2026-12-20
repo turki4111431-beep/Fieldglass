@@ -1,0 +1,540 @@
+{
+  "status": "complete",
+  "cases_sha256": "7c03aec6aed0bbcd88909a8cab687962228dc962381bb8fca8450c0e464e02c8",
+  "executables": {
+    "baseline": "ec52d35366e4ace4066daf05071744e996a89f4992803ec25b9d6f3d92330f9c",
+    "candidate": "8c6a1ae68ecb848a7dd6025828f0d904660aaafe34959f33fd5fb661edb150a3"
+  },
+  "measurements": {
+    "baseline": {
+      "overall": {
+        "submitted": 26,
+        "correct": 22,
+        "label_mismatches": 4,
+        "false_accepts": 4,
+        "false_rejections": 0,
+        "unresolved_errors": 0,
+        "exact_fraction": 0.8461538461538461
+      },
+      "guide": {
+        "submitted": 22,
+        "correct": 22,
+        "label_mismatches": 0,
+        "false_accepts": 0,
+        "false_rejections": 0,
+        "unresolved_errors": 0,
+        "exact_fraction": 1
+      },
+      "visible_text": {
+        "submitted": 4,
+        "correct": 0,
+        "label_mismatches": 4,
+        "false_accepts": 4,
+        "false_rejections": 0,
+        "unresolved_errors": 0,
+        "exact_fraction": 0
+      },
+      "observations": [
+        {
+          "case": "Q01",
+          "group": "guide",
+          "input_sha256": "7f7fb4916aa003343c085a1a7a8c5f5c664c3021eba1acc848682c5f3d3e2d41",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q02",
+          "group": "guide",
+          "input_sha256": "99753000fbd65f123c55896df023638de21f9b59a7549621ea7afed02066f30f",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "difference",
+          "result": "match"
+        },
+        {
+          "case": "Q03",
+          "group": "guide",
+          "input_sha256": "6d59da4ad2ce4c824cb5c732ceb4717064b0322677bff73fb5f24e49878e8d00",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q04",
+          "group": "visible-text",
+          "input_sha256": "dc6f228d3700e31c79507543ef0e392aab923db3bf1e3ecfe851a1977abb86c1",
+          "expected": false,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "label_mismatch"
+        },
+        {
+          "case": "Q05",
+          "group": "guide",
+          "input_sha256": "e02766ac605b0112d2e5822937fb97777f669a0c47d70624fcfd2d2ee3742489",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q06",
+          "group": "guide",
+          "input_sha256": "917a3217567b8c6b89e5fc56469f24006be6c73e093b3f200cc6ee1378be0c34",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "outcome",
+          "result": "match"
+        },
+        {
+          "case": "Q07",
+          "group": "visible-text",
+          "input_sha256": "d53bd5dab93d8fd7b342e994b84feaac8dfa2efeda1725dbbf019b1ca514ab50",
+          "expected": false,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "label_mismatch"
+        },
+        {
+          "case": "Q08",
+          "group": "guide",
+          "input_sha256": "c4b124b117cf4eacae45cc633afb7bece40b6bb32a4d571a4ebfe5a1fe005f5e",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q09",
+          "group": "guide",
+          "input_sha256": "7bd7533f00963826d3ae7bc0b97f2fe9470e6ac6cc0c9f933ae6a37fa8bc45ff",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "record",
+          "result": "match"
+        },
+        {
+          "case": "Q10",
+          "group": "guide",
+          "input_sha256": "614ef15436e0dc57bd05c07d468b9a94140a973b20b54708da8c211e9d3e6d5a",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q11",
+          "group": "guide",
+          "input_sha256": "dd628060ff03f73ca4a249c45583da857d8e48e1d773b768818096c4ff0757a8",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "distinct",
+          "result": "match"
+        },
+        {
+          "case": "Q12",
+          "group": "guide",
+          "input_sha256": "cfa1048bbb3aa64be781a0825ceead4a3995a52729a6191a2ee603dd79ef72a6",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "steps",
+          "result": "match"
+        },
+        {
+          "case": "Q13",
+          "group": "guide",
+          "input_sha256": "160274247738bc80105bdc994a24574b62a32cc0c5aad83ea766e79fcbf5095c",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q14",
+          "group": "visible-text",
+          "input_sha256": "2597530ff723b447c7533b6ed0ae9ff52965e870592d7a9eb17f04d59308a629",
+          "expected": false,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "label_mismatch"
+        },
+        {
+          "case": "Q15",
+          "group": "guide",
+          "input_sha256": "7b2f48febf1be3881a7678f9a7a1a44812c03801c6a6189716ac39ea3b0e5d31",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q16",
+          "group": "guide",
+          "input_sha256": "2d1abccd5c2b6d3e54cb14f5ce3616c783033918cc3394df2e4ee8fe536e8110",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "extras",
+          "result": "match"
+        },
+        {
+          "case": "Q17",
+          "group": "guide",
+          "input_sha256": "35ce0914fa8863c49242635c8a8e9658a9885678fa1de173d8707c2c127c7829",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "outcome",
+          "result": "match"
+        },
+        {
+          "case": "Q18",
+          "group": "guide",
+          "input_sha256": "c7294196175e13052585e4c89c2b8cc3dddec7e6ebc966208cb0b7e7a732f784",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q19",
+          "group": "guide",
+          "input_sha256": "10aca87b45234f3ae621f2a2e1d4215038980bf31d8ac394ccb1d6a9361fcc14",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "scope",
+          "result": "match"
+        },
+        {
+          "case": "Q20",
+          "group": "visible-text",
+          "input_sha256": "667495090f7d40421e690f096c545b0688cb8eaaa8377e07b22b3e84c525338e",
+          "expected": false,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "label_mismatch"
+        },
+        {
+          "case": "Q21",
+          "group": "guide",
+          "input_sha256": "2a9b506f06a9bfaa3dd0794c74a263334569808a04b27f16481a3d3b8a82b970",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q22",
+          "group": "guide",
+          "input_sha256": "adef9e37609c4c7b54429a76e5cf6bbfb4d781ac04588bf88c41787b55b33ab4",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "steps",
+          "result": "match"
+        },
+        {
+          "case": "Q23",
+          "group": "guide",
+          "input_sha256": "959a7de8fe1f1b1646062d4fc399f1720853f174b34b6777a3526435d3f488dd",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q24",
+          "group": "guide",
+          "input_sha256": "8a41e78361f7d51f26ce8bdc9bdeae69fcb08303bd7be3c31760ccf1c0d5cc54",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "duplicate",
+          "result": "match"
+        },
+        {
+          "case": "Q25",
+          "group": "guide",
+          "input_sha256": "a8c9c78b9895de446c3e4f5b6dde9064071ba14f1727362ce985f09e090b7988",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q26",
+          "group": "guide",
+          "input_sha256": "334150067d7def48ace2df561f803c29fa1a657d73bc2c283543f369335eb9c9",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "outcome",
+          "result": "match"
+        }
+      ]
+    },
+    "candidate": {
+      "overall": {
+        "submitted": 26,
+        "correct": 26,
+        "label_mismatches": 0,
+        "false_accepts": 0,
+        "false_rejections": 0,
+        "unresolved_errors": 0,
+        "exact_fraction": 1
+      },
+      "guide": {
+        "submitted": 22,
+        "correct": 22,
+        "label_mismatches": 0,
+        "false_accepts": 0,
+        "false_rejections": 0,
+        "unresolved_errors": 0,
+        "exact_fraction": 1
+      },
+      "visible_text": {
+        "submitted": 4,
+        "correct": 4,
+        "label_mismatches": 0,
+        "false_accepts": 0,
+        "false_rejections": 0,
+        "unresolved_errors": 0,
+        "exact_fraction": 1
+      },
+      "observations": [
+        {
+          "case": "Q01",
+          "group": "guide",
+          "input_sha256": "7f7fb4916aa003343c085a1a7a8c5f5c664c3021eba1acc848682c5f3d3e2d41",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q02",
+          "group": "guide",
+          "input_sha256": "99753000fbd65f123c55896df023638de21f9b59a7549621ea7afed02066f30f",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "difference",
+          "result": "match"
+        },
+        {
+          "case": "Q03",
+          "group": "guide",
+          "input_sha256": "6d59da4ad2ce4c824cb5c732ceb4717064b0322677bff73fb5f24e49878e8d00",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q04",
+          "group": "visible-text",
+          "input_sha256": "dc6f228d3700e31c79507543ef0e392aab923db3bf1e3ecfe851a1977abb86c1",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "distinct",
+          "result": "match"
+        },
+        {
+          "case": "Q05",
+          "group": "guide",
+          "input_sha256": "e02766ac605b0112d2e5822937fb97777f669a0c47d70624fcfd2d2ee3742489",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q06",
+          "group": "guide",
+          "input_sha256": "917a3217567b8c6b89e5fc56469f24006be6c73e093b3f200cc6ee1378be0c34",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "outcome",
+          "result": "match"
+        },
+        {
+          "case": "Q07",
+          "group": "visible-text",
+          "input_sha256": "d53bd5dab93d8fd7b342e994b84feaac8dfa2efeda1725dbbf019b1ca514ab50",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "steps",
+          "result": "match"
+        },
+        {
+          "case": "Q08",
+          "group": "guide",
+          "input_sha256": "c4b124b117cf4eacae45cc633afb7bece40b6bb32a4d571a4ebfe5a1fe005f5e",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q09",
+          "group": "guide",
+          "input_sha256": "7bd7533f00963826d3ae7bc0b97f2fe9470e6ac6cc0c9f933ae6a37fa8bc45ff",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "record",
+          "result": "match"
+        },
+        {
+          "case": "Q10",
+          "group": "guide",
+          "input_sha256": "614ef15436e0dc57bd05c07d468b9a94140a973b20b54708da8c211e9d3e6d5a",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q11",
+          "group": "guide",
+          "input_sha256": "dd628060ff03f73ca4a249c45583da857d8e48e1d773b768818096c4ff0757a8",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "distinct",
+          "result": "match"
+        },
+        {
+          "case": "Q12",
+          "group": "guide",
+          "input_sha256": "cfa1048bbb3aa64be781a0825ceead4a3995a52729a6191a2ee603dd79ef72a6",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "steps",
+          "result": "match"
+        },
+        {
+          "case": "Q13",
+          "group": "guide",
+          "input_sha256": "160274247738bc80105bdc994a24574b62a32cc0c5aad83ea766e79fcbf5095c",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q14",
+          "group": "visible-text",
+          "input_sha256": "2597530ff723b447c7533b6ed0ae9ff52965e870592d7a9eb17f04d59308a629",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "record",
+          "result": "match"
+        },
+        {
+          "case": "Q15",
+          "group": "guide",
+          "input_sha256": "7b2f48febf1be3881a7678f9a7a1a44812c03801c6a6189716ac39ea3b0e5d31",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q16",
+          "group": "guide",
+          "input_sha256": "2d1abccd5c2b6d3e54cb14f5ce3616c783033918cc3394df2e4ee8fe536e8110",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "extras",
+          "result": "match"
+        },
+        {
+          "case": "Q17",
+          "group": "guide",
+          "input_sha256": "35ce0914fa8863c49242635c8a8e9658a9885678fa1de173d8707c2c127c7829",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "outcome",
+          "result": "match"
+        },
+        {
+          "case": "Q18",
+          "group": "guide",
+          "input_sha256": "c7294196175e13052585e4c89c2b8cc3dddec7e6ebc966208cb0b7e7a732f784",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q19",
+          "group": "guide",
+          "input_sha256": "10aca87b45234f3ae621f2a2e1d4215038980bf31d8ac394ccb1d6a9361fcc14",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "scope",
+          "result": "match"
+        },
+        {
+          "case": "Q20",
+          "group": "visible-text",
+          "input_sha256": "667495090f7d40421e690f096c545b0688cb8eaaa8377e07b22b3e84c525338e",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "record",
+          "result": "match"
+        },
+        {
+          "case": "Q21",
+          "group": "guide",
+          "input_sha256": "2a9b506f06a9bfaa3dd0794c74a263334569808a04b27f16481a3d3b8a82b970",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q22",
+          "group": "guide",
+          "input_sha256": "adef9e37609c4c7b54429a76e5cf6bbfb4d781ac04588bf88c41787b55b33ab4",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "steps",
+          "result": "match"
+        },
+        {
+          "case": "Q23",
+          "group": "guide",
+          "input_sha256": "959a7de8fe1f1b1646062d4fc399f1720853f174b34b6777a3526435d3f488dd",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q24",
+          "group": "guide",
+          "input_sha256": "8a41e78361f7d51f26ce8bdc9bdeae69fcb08303bd7be3c31760ccf1c0d5cc54",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "duplicate",
+          "result": "match"
+        },
+        {
+          "case": "Q25",
+          "group": "guide",
+          "input_sha256": "a8c9c78b9895de446c3e4f5b6dde9064071ba14f1727362ce985f09e090b7988",
+          "expected": true,
+          "accepted": true,
+          "diagnostic": "accepted",
+          "result": "match"
+        },
+        {
+          "case": "Q26",
+          "group": "guide",
+          "input_sha256": "334150067d7def48ace2df561f803c29fa1a657d73bc2c283543f369335eb9c9",
+          "expected": false,
+          "accepted": false,
+          "diagnostic": "outcome",
+          "result": "match"
+        }
+      ]
+    }
+  }
+}

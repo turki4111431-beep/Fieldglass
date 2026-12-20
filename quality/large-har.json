@@ -1,0 +1,44 @@
+{
+  "bytes": 1073741824,
+  "body_budget_bytes": 1048576,
+  "elapsed_ms": 3454.6,
+  "peak_working_set_bytes": 10596352,
+  "peak_method": "Windows process lifetime PeakWorkingSet64 read at 20 ms intervals during cold import",
+  "coverage": {
+    "imported": 2,
+    "analyzed": 2,
+    "skipped": 0,
+    "failed": 0,
+    "enumerated": true,
+    "bodies": {
+      "Analyzed body": 1,
+      "Body budget exceeded": 1
+    },
+    "modules": {
+      "HTTP response metadata": 2,
+      "JS": 1
+    },
+    "reasons": {},
+    "diagnostics": [
+      {
+        "first": 1,
+        "last": 1,
+        "resource": "https://fixture.invalid/oversized",
+        "status": 200,
+        "stage": "Response decoding",
+        "reason": "Body budget exceeded",
+        "recovery": "Raise the per-body budget or split the capture."
+      }
+    ],
+    "diagnostic_overflow": 0,
+    "preflight": {
+      "entries": 2,
+      "states": {
+        "Body exceeded retention budget": 1,
+        "Body field present": 1
+      }
+    }
+  },
+  "reopened_report": true,
+  "cached_rescan": true
+}

@@ -1,0 +1,170 @@
+{
+  "build": "release",
+  "platform": "windows",
+  "arch": "x86_64",
+  "advisory_ranges": 204,
+  "accuracy": {
+    "corpus": "Hand-labeled synthetic cases. Each file/rule pair is one observation. This corpus is not an independent field evaluation.",
+    "cases": 78,
+    "exact_cases": 78,
+    "true_positives": 41,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "negative_control_files": 39,
+    "true_negative_files": 39,
+    "executed_rule_ids": [
+      "ACL-001",
+      "API-001",
+      "AUTH-001",
+      "CACHE-001",
+      "CFG-001",
+      "CORS-001",
+      "CORS-002",
+      "CSP-001",
+      "DOM-001",
+      "FORM-001",
+      "GHSA-35jh-r3h4-6jhm",
+      "GHSA-xvch-5gv4-984h",
+      "HDR-001",
+      "HDR-002",
+      "HDR-003",
+      "HDR-004",
+      "HDR-005",
+      "HDR-006",
+      "HTTP-001",
+      "MIX-001",
+      "SEC-001"
+    ],
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "by_rule_tp_fp_fn": {
+      "ACL-001": [
+        1,
+        0,
+        0
+      ],
+      "API-001": [
+        3,
+        0,
+        0
+      ],
+      "AUTH-001": [
+        2,
+        0,
+        0
+      ],
+      "CACHE-001": [
+        1,
+        0,
+        0
+      ],
+      "CFG-001": [
+        2,
+        0,
+        0
+      ],
+      "CORS-001": [
+        1,
+        0,
+        0
+      ],
+      "DOM-001": [
+        10,
+        0,
+        0
+      ],
+      "FORM-001": [
+        1,
+        0,
+        0
+      ],
+      "GHSA-35jh-r3h4-6jhm": [
+        1,
+        0,
+        0
+      ],
+      "GHSA-xvch-5gv4-984h": [
+        2,
+        0,
+        0
+      ],
+      "HDR-001": [
+        3,
+        0,
+        0
+      ],
+      "HDR-002": [
+        2,
+        0,
+        0
+      ],
+      "HDR-003": [
+        3,
+        0,
+        0
+      ],
+      "HDR-004": [
+        2,
+        0,
+        0
+      ],
+      "HDR-005": [
+        2,
+        0,
+        0
+      ],
+      "HDR-006": [
+        1,
+        0,
+        0
+      ],
+      "HTTP-001": [
+        2,
+        0,
+        0
+      ],
+      "SEC-001": [
+        2,
+        0,
+        0
+      ]
+    },
+    "differences": []
+  },
+  "performance": {
+    "method": "Wall-clock from scan entry through SQLite commit, five fresh app databases followed by unchanged rescans. OS file cache uncontrolled. Excludes fixture creation, DB initialization and UI rendering.",
+    "files": 256,
+    "bytes": 1347712,
+    "endpoints_per_file": 64,
+    "empty_cache_median_ms": 1346.5741,
+    "warm_cache_median_ms": 223.91410000000002,
+    "trials": [
+      {
+        "empty_cache_ms": 1352.4016,
+        "warm_cache_ms": 226.6535,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1345.8306,
+        "warm_cache_ms": 216.6264,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1362.6005,
+        "warm_cache_ms": 223.91410000000002,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1339.3964999999998,
+        "warm_cache_ms": 225.86249999999998,
+        "cache_hits": 256
+      },
+      {
+        "empty_cache_ms": 1346.5741,
+        "warm_cache_ms": 222.0093,
+        "cache_hits": 256
+      }
+    ]
+  }
+}

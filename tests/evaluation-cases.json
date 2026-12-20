@@ -1,0 +1,104 @@
+[
+  {
+    "id": "yaml-policy-open",
+    "file": "settings.yaml",
+    "category": "access configuration",
+    "input": "rules:\n  .read: true\n  .write: false\n",
+    "labels": [
+      "CFG-001"
+    ],
+    "incomplete": false
+  },
+  {
+    "id": "yaml-policy-restricted",
+    "file": "settings.yaml",
+    "category": "access configuration",
+    "input": "rules:\n  .read: false\n  .write: false\n",
+    "labels": [],
+    "incomplete": false
+  },
+  {
+    "id": "yaml-policy-ambiguity",
+    "file": "settings.yaml",
+    "category": "parser correctness",
+    "input": "rules:\n  .write: true\n  .write: false\n",
+    "labels": [],
+    "incomplete": true
+  },
+  {
+    "id": "schema-intentional-public",
+    "file": "service.yaml",
+    "category": "API access declarations",
+    "input": "openapi: 3.1.0\npaths:\n  /status:\n    get:\n      security: []\n",
+    "labels": [],
+    "incomplete": false
+  },
+  {
+    "id": "schema-inherited-policy-override",
+    "file": "service.yaml",
+    "category": "API access declarations",
+    "input": "openapi: 3.1.0\nsecurity:\n- fixture: []\npaths:\n  /account:\n    get:\n      security: []\n",
+    "labels": [
+      "API-001"
+    ],
+    "incomplete": false
+  },
+  {
+    "id": "form-http-declared",
+    "file": "login.html",
+    "category": "form transport",
+    "input": "<form method='post' action='http://fixture.invalid/login'><input name='password' type='password'></form>",
+    "labels": [
+      "FORM-001"
+    ],
+    "incomplete": false
+  },
+  {
+    "id": "form-https-declared",
+    "file": "login.html",
+    "category": "form transport",
+    "input": "<form method='post' action='https://fixture.invalid/login'><input name='password' type='password'></form>",
+    "labels": [],
+    "incomplete": false
+  },
+  {
+    "id": "form-disabled",
+    "file": "login.html",
+    "category": "form transport",
+    "input": "<form action='http://fixture.invalid/login'><input name='password' type='password' disabled></form>",
+    "labels": [],
+    "incomplete": false
+  },
+  {
+    "id": "xml-inventory",
+    "file": "project.xml",
+    "category": "parser correctness",
+    "input": "<items><item>fixture</item></items>",
+    "labels": [],
+    "incomplete": false
+  },
+  {
+    "id": "xml-external-entity-forbidden",
+    "file": "project.xml",
+    "category": "parser correctness",
+    "input": "<!DOCTYPE test [<!ENTITY e SYSTEM 'file:///never-opened'>]><test>&e;</test>",
+    "labels": [],
+    "incomplete": true
+  },
+  {
+    "id": "log-recovery",
+    "file": "app.jsonl",
+    "category": "parser correctness",
+    "input": "{\"level\":\"warn\",\"message\":\"sanitized\"}\ninvalid record\n{\"level\":\"info\"}\n",
+    "labels": [],
+    "incomplete": true
+  },
+  {
+    "id": "cargo-inventory",
+    "file": "Cargo.lock",
+    "category": "dependency intelligence",
+    "input": "version = 4\n[[package]]\nname = 'fixture'\nversion = '2.1.0'\n",
+    "labels": [],
+    "incomplete": false
+  }
+]

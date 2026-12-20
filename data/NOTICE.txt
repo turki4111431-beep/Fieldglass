@@ -1,0 +1,4 @@
+Advisory version ranges derive from the GitHub Advisory Database, licensed under CC BY 4.0.
+https://github.com/github/advisory-database
+https://creativecommons.org/licenses/by/4.0/
+Fieldglass selects npm entries and stores only identifiers, packages, version ranges and severity. Each identifier resolves at https://github.com/advisories/{id}. The bundled extract is a bounded offline snapshot.

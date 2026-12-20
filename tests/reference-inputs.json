@@ -1,0 +1,26 @@
+[
+  {
+    "name": "juice-shop/juice-shop",
+    "path": "frontend/src/index.html",
+    "url": "https://raw.githubusercontent.com/juice-shop/juice-shop/9fdb1f8f09d13bf12b18219ace3d8f7c3d77222f/frontend/src/index.html",
+    "sha256": "a92d65f507df546557bb3f684efceab980f96abd0f2442a8b3caf27ec6edc7ff",
+    "mime": "text/html",
+    "kind": "HTML"
+  },
+  {
+    "name": "WebGoat/WebGoat",
+    "path": "pom.xml",
+    "url": "https://raw.githubusercontent.com/WebGoat/WebGoat/6c8aa914b72e0b2a4c33135c86b0f1aeffe1b1af/pom.xml",
+    "sha256": "63c65b334d68612714a89809b995bb6cb28a294a44e587293e9144a70ea26a64",
+    "mime": "application/xml",
+    "kind": "XML"
+  },
+  {
+    "name": "digininja/DVWA",
+    "path": "vulnerabilities/api/composer.json",
+    "url": "https://raw.githubusercontent.com/digininja/DVWA/502ac150ce37c20ca6e04cab7c5ca959f315f2d0/vulnerabilities/api/composer.json",
+    "sha256": "6a11decaada679a58552f5465ad2abd55f0243a07cd664cef5df973e06f31773",
+    "mime": "application/json",
+    "kind": "JSON"
+  }
+]

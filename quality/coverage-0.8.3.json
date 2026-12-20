@@ -1,0 +1,192 @@
+{
+  "version": "0.8.3",
+  "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "installed_tools": true,
+  "method": "LLVM LCOV executable lines, workspace crates at opt-level 0. Excludes test directories and trailing inline test modules. No product functions excluded.",
+  "critical_files": [
+    "analyze.rs",
+    "analyzers.rs",
+    "analyzers/gitleaks.rs",
+    "capture_body.rs",
+    "content.rs",
+    "credentials.rs",
+    "har.rs",
+    "imports.rs",
+    "privacy.rs",
+    "representation.rs",
+    "rules.rs",
+    "semantic.rs",
+    "sessions.rs",
+    "source.rs"
+  ],
+  "decision_files": [
+    "assessment.rs",
+    "evidence.rs",
+    "reproduction.rs"
+  ],
+  "critical": {
+    "covered": 3670,
+    "lines": 4470,
+    "percent": 82.1
+  },
+  "decisions": {
+    "covered": 586,
+    "lines": 701,
+    "percent": 83.59
+  },
+  "production": {
+    "covered": 6386,
+    "lines": 9494,
+    "percent": 67.26
+  },
+  "files": {
+    "ai.rs": {
+      "covered": 162,
+      "lines": 193
+    },
+    "analyze.rs": {
+      "covered": 191,
+      "lines": 211
+    },
+    "analyzers.rs": {
+      "covered": 420,
+      "lines": 643
+    },
+    "analyzers/gitleaks.rs": {
+      "covered": 112,
+      "lines": 289
+    },
+    "assessment.rs": {
+      "covered": 155,
+      "lines": 168
+    },
+    "bin/fieldglass-cli.rs": {
+      "covered": 32,
+      "lines": 138
+    },
+    "capture_body.rs": {
+      "covered": 203,
+      "lines": 238
+    },
+    "content.rs": {
+      "covered": 694,
+      "lines": 817
+    },
+    "credentials.rs": {
+      "covered": 174,
+      "lines": 185
+    },
+    "desktop.rs": {
+      "covered": 0,
+      "lines": 776
+    },
+    "evidence.rs": {
+      "covered": 395,
+      "lines": 497
+    },
+    "example.rs": {
+      "covered": 49,
+      "lines": 56
+    },
+    "graph.rs": {
+      "covered": 0,
+      "lines": 81
+    },
+    "har.rs": {
+      "covered": 266,
+      "lines": 283
+    },
+    "headers.rs": {
+      "covered": 85,
+      "lines": 87
+    },
+    "imports.rs": {
+      "covered": 662,
+      "lines": 757
+    },
+    "lib.rs": {
+      "covered": 0,
+      "lines": 0
+    },
+    "main.rs": {
+      "covered": 0,
+      "lines": 3
+    },
+    "model.rs": {
+      "covered": 290,
+      "lines": 311
+    },
+    "offline.rs": {
+      "covered": 267,
+      "lines": 283
+    },
+    "privacy.rs": {
+      "covered": 64,
+      "lines": 65
+    },
+    "profile.rs": {
+      "covered": 34,
+      "lines": 38
+    },
+    "quality.rs": {
+      "covered": 193,
+      "lines": 208
+    },
+    "report.rs": {
+      "covered": 275,
+      "lines": 293
+    },
+    "representation.rs": {
+      "covered": 132,
+      "lines": 137
+    },
+    "reproduction.rs": {
+      "covered": 36,
+      "lines": 36
+    },
+    "rules.rs": {
+      "covered": 45,
+      "lines": 51
+    },
+    "scope.rs": {
+      "covered": 89,
+      "lines": 91
+    },
+    "semantic.rs": {
+      "covered": 249,
+      "lines": 283
+    },
+    "sessions.rs": {
+      "covered": 100,
+      "lines": 105
+    },
+    "source.rs": {
+      "covered": 358,
+      "lines": 406
+    },
+    "store.rs": {
+      "covered": 495,
+      "lines": 579
+    },
+    "ui.rs": {
+      "covered": 0,
+      "lines": 111
+    },
+    "vault.rs": {
+      "covered": 33,
+      "lines": 33
+    },
+    "views.rs": {
+      "covered": 0,
+      "lines": 864
+    },
+    "website_dialog.rs": {
+      "covered": 0,
+      "lines": 49
+    },
+    "website.rs": {
+      "covered": 126,
+      "lines": 129
+    }
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "phase": "1 - Evidence integrity",
+    "version": "0.8.4",
+    "release_tests": 90.0,
+    "failures": 0,
+    "fixture_pairs": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "review_forms": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "notes": "Bound new snapshots to project and run, protected individual artifact dispositions, checked visible transcript text, revalidated report exports and added independent tests. The transitive compiler warning and baseline instrumentation stack failure are pending in phases 2 and 3."
+  },
+  {
+    "phase": "2 - Resource safety",
+    "version": "0.8.4",
+    "release_tests": 119.0,
+    "failures": 0,
+    "fixture_pairs": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "review_forms": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "notes": "Bounded control inputs, cache identity and budgets, metadata redaction and parser stack checks. All 29 independent intake and resource cases pass."
+  },
+  {
+    "phase": "3 - Release assurance",
+    "version": "0.8.4",
+    "release_tests": 123.0,
+    "failures": 0,
+    "fixture_pairs": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "review_forms": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "notes": "Rebuilt 0.8.2, matched both reference hashes, passed all 26 frozen review controls and resolved compiler diagnostics. Critical lines passed 95 percent with installed adapter controls. An adjacent timing regression needs investigation and the desktop smoke check is blocked by Windows."
+  },
+  {
+    "phase": "4 - Protected snapshot performance",
+    "version": "0.8.4",
+    "release_tests": 125.0,
+    "failures": 0,
+    "fixture_pairs": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "review_forms": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "notes": "Paired warm median reduced to 224.69 ms with 256 hits. All 125 tests, Clippy, formatting and build passed. Both coverage modes recorded. The first desktop walkthrough succeeded on retry. Computer Use stopped before a repeat. See SCORECARD.md for all limits."
+  }
+]

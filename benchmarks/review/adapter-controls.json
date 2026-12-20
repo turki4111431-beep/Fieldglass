@@ -1,0 +1,50 @@
+{
+  "counting_units": "One complete response URL for missing enforcing CSP; one selected source file for the GitHub PAT pattern.",
+  "dataset": "6 synthetic HAR records and 2 scoped source files. Only 2 complete HTML responses and 2 scoped source files are labeled for precision and recall.",
+  "har": {
+    "baseline": {
+      "true_positives": 1,
+      "true_negatives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "recall": 1,
+      "false_positive_rate": 0,
+      "precision": 1
+    },
+    "upgrade": {
+      "true_positives": 1,
+      "true_negatives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "recall": 1,
+      "false_positive_rate": 0,
+      "precision": 1
+    },
+    "submitted": 5,
+    "excluded": 1,
+    "elapsed_ms": 10179
+  },
+  "source": {
+    "baseline": {
+      "true_positives": 1,
+      "true_negatives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "recall": 1,
+      "false_positive_rate": 0,
+      "precision": 1
+    },
+    "upgrade": {
+      "true_positives": 1,
+      "true_negatives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "recall": 1,
+      "false_positive_rate": 0,
+      "precision": 1
+    },
+    "submitted": 2,
+    "excluded_items": 1,
+    "elapsed_ms": 466
+  }
+}

@@ -1,0 +1,952 @@
+{
+  "version": "0.8.2",
+  "corpora_sha256": [
+    "44d3ef815daa790842d962dfea6aa017896c66176788d211015d268a6e1c6542",
+    "533b4cd99ff780a02b2d561d79f421af2e43ad1302569b4ab7967d0720902008"
+  ],
+  "observations": {
+    "unit": "fixture and rule",
+    "cases": 90,
+    "true_negative_files": 48,
+    "overall": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "by_class": {
+      "API access declaration": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Access configuration": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Cache policy": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Cookie attributes": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Credential format": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "DOM flow": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Dependency advisory": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Form transport": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Guard declaration": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "HTTP status": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Header policy": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "JWT options": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Origin policy": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "predictions": [
+      {
+        "suite": "development",
+        "case": "unguarded-callback",
+        "expected": [
+          "ACL-001"
+        ],
+        "actual": [
+          "ACL-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "guard-with-check",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "last-option-wins",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "direct",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "alias",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "concatenation",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "safe-text",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "overwrite",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "sanitizer",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "comment",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "isolated",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "param-shadow",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "conditional",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "helper",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "typed",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "no-expiry",
+        "expected": [
+          "AUTH-001"
+        ],
+        "actual": [
+          "AUTH-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "expiry-on",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "empty-options",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "other-call",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "bracket",
+        "expected": [
+          "AUTH-001"
+        ],
+        "actual": [
+          "AUTH-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "inherit",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "anonymous",
+        "expected": [
+          "API-001"
+        ],
+        "actual": [
+          "API-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "anonymous-alternative",
+        "expected": [
+          "API-001"
+        ],
+        "actual": [
+          "API-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "public-global",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "mandatory",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "root-read",
+        "expected": [
+          "CFG-001"
+        ],
+        "actual": [
+          "CFG-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "root-write",
+        "expected": [
+          "CFG-001"
+        ],
+        "actual": [
+          "CFG-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "root-secure",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "conditional-access",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "lodash-old",
+        "expected": [
+          "GHSA-35jh-r3h4-6jhm"
+        ],
+        "actual": [
+          "GHSA-35jh-r3h4-6jhm"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "lodash-fixed",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "minimist-old",
+        "expected": [
+          "GHSA-xvch-5gv4-984h"
+        ],
+        "actual": [
+          "GHSA-xvch-5gv4-984h"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "minimist-legacy-fixed",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "minimist-new-old",
+        "expected": [
+          "GHSA-xvch-5gv4-984h"
+        ],
+        "actual": [
+          "GHSA-xvch-5gv4-984h"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "minimist-new",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "headers-present",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "missing-csp",
+        "expected": [
+          "HDR-001"
+        ],
+        "actual": [
+          "HDR-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "missing-nosniff",
+        "expected": [
+          "HDR-002"
+        ],
+        "actual": [
+          "HDR-002"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "json-response",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "empty-response",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "report-only",
+        "expected": [
+          "HDR-001"
+        ],
+        "actual": [
+          "HDR-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "key-boundary",
+        "expected": [
+          "SEC-001"
+        ],
+        "actual": [
+          "SEC-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "public-key",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "synthetic-token",
+        "expected": [
+          "SEC-001"
+        ],
+        "actual": [
+          "SEC-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "reference-only",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "mapped-typescript",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "external-map-reference",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "server-error",
+        "expected": [
+          "HTTP-001"
+        ],
+        "actual": [
+          "HTTP-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "cookie-none-insecure",
+        "expected": [
+          "HDR-004"
+        ],
+        "actual": [
+          "HDR-004"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "host-cookie-domain",
+        "expected": [
+          "HDR-005"
+        ],
+        "actual": [
+          "HDR-005"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "cookie-standard",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "hsts-disabled",
+        "expected": [
+          "HDR-003"
+        ],
+        "actual": [
+          "HDR-003"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "secure-prefix-without-flag",
+        "expected": [
+          "HDR-006"
+        ],
+        "actual": [
+          "HDR-006"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "secure-prefix-with-flag",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "ambiguous-document-type",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "xhtml-document",
+        "expected": [
+          "HDR-001",
+          "HDR-002"
+        ],
+        "actual": [
+          "HDR-001",
+          "HDR-002"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "hsts-on-redirect",
+        "expected": [
+          "HDR-003"
+        ],
+        "actual": [
+          "HDR-003"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "duplicate-hsts-maxage",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "duplicate-hsts-first-effective",
+        "expected": [
+          "HDR-003"
+        ],
+        "actual": [
+          "HDR-003"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "double-cookie-violation",
+        "expected": [
+          "HDR-004",
+          "HDR-005"
+        ],
+        "actual": [
+          "HDR-004",
+          "HDR-005"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "false-branch",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "branch-sanitized-both-arms",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "lexical-scope-isolation",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "helper-reassigned",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "helper-hoisted-override",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "lexical-shadow-after-use",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "schema-local-path-reference",
+        "expected": [
+          "API-001"
+        ],
+        "actual": [
+          "API-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "interim-burp-response",
+        "expected": [
+          "HTTP-001"
+        ],
+        "actual": [
+          "HTTP-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "html-password-transport",
+        "expected": [
+          "FORM-001"
+        ],
+        "actual": [
+          "FORM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "html-password-https",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "capture-inline-code",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "inert-script",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "template-flow",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "safe-template",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "bracket-source",
+        "expected": [
+          "DOM-001"
+        ],
+        "actual": [
+          "DOM-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "private-cache-control",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "development",
+        "case": "public-cache-credential",
+        "expected": [
+          "CACHE-001"
+        ],
+        "actual": [
+          "CACHE-001"
+        ]
+      },
+      {
+        "suite": "development",
+        "case": "cors-wildcard-credentials",
+        "expected": [
+          "CORS-001"
+        ],
+        "actual": [
+          "CORS-001"
+        ]
+      },
+      {
+        "suite": "evaluation",
+        "case": "yaml-policy-open",
+        "expected": [
+          "CFG-001"
+        ],
+        "actual": [
+          "CFG-001"
+        ]
+      },
+      {
+        "suite": "evaluation",
+        "case": "yaml-policy-restricted",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "yaml-policy-ambiguity",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "schema-intentional-public",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "schema-inherited-policy-override",
+        "expected": [
+          "API-001"
+        ],
+        "actual": [
+          "API-001"
+        ]
+      },
+      {
+        "suite": "evaluation",
+        "case": "form-http-declared",
+        "expected": [
+          "FORM-001"
+        ],
+        "actual": [
+          "FORM-001"
+        ]
+      },
+      {
+        "suite": "evaluation",
+        "case": "form-https-declared",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "form-disabled",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "xml-inventory",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "xml-external-entity-forbidden",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "log-recovery",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "suite": "evaluation",
+        "case": "cargo-inventory",
+        "expected": [],
+        "actual": []
+      }
+    ]
+  },
+  "reviews": {
+    "unit": "eligibility to retain a Verified decision",
+    "cases": 16,
+    "overall": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "tn": 14,
+    "by_format": {
+      "legacy": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "with_reproduction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "predictions": [
+      {
+        "case": "legacy-no-repeat",
+        "input_sha256": "cc5d097416fc5b0f8c093c86ede7560f4b6973b2ab10475af14c070282d031cb",
+        "expected": false,
+        "actual": true
+      },
+      {
+        "case": "legacy-same-outcome",
+        "input_sha256": "51a26dddfa1d45cb7a21b37050d6a5503d6c429c0dfdf34b875309e29e6eefdd",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "legacy-empty-method",
+        "input_sha256": "728c13a12cbde3150882330d1711e36fcb07e6dac8e58a6eb093047fb884bee8",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "legacy-invalid-score",
+        "input_sha256": "5fd808e7942617f6261fb8129a841cc0d86f56a0a413247d6b67f860fbedbaf8",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "legacy-no-record",
+        "input_sha256": "9a4caba50e360f2f616b5d6f55b140d3aad73a2dee51d78cfa1cb3f4821a455e",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "complete",
+        "input_sha256": "b91f8045716ea4e414f317025d03628a45de8a60931ede0ccf85d0123bebe653",
+        "expected": true,
+        "actual": false
+      },
+      {
+        "case": "missing-repeat",
+        "input_sha256": "9e8bc7cdbad7fee9862582fea80ac1baa719910e60e70bece33d61fbd1344115",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "reused-reference",
+        "input_sha256": "6196d02d3013fd1d4bd9676daece2ca2a6a7022c9f4dfaea71bbc98bd52c3e73",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "copied-transcript",
+        "input_sha256": "c7c77d41ff1f04d3ede263aa149f553e8a9a0700931e5a69a1e9adc5f717de8f",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "repeat-disagrees",
+        "input_sha256": "87169e4c7de80a7ab6855d4d89cec3851bcb84d5feb5b995cd5da63238547ec9",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "control-disagrees",
+        "input_sha256": "a141fbd7b9032eb57bdd63dcb8923ad92642a9989976273eae03251ad0d38a49",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "missing-steps",
+        "input_sha256": "b386350b8b9f76c8ea1d4ee06e76d5403337245c2a1adfe33617f58b19711e47",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "missing-context",
+        "input_sha256": "2f58f9a22e56760a695251802e55fbfaf1bb24be67fd9c580c8dcdb4e7b42069",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "wrong-artifact",
+        "input_sha256": "6b863fe6a0f7b6f8423bde7cd0b26e5cbfe5f816a29ac989889b0e1b9004bd58",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "wrong-run",
+        "input_sha256": "7e7fab0b4720695682d729a50874f7b7e9718f8021686cae898fb27602b740c5",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "case": "wrong-project",
+        "input_sha256": "660f61ea48507d6c334fabbc6c0391f59bc54f7bb1b18ff614d93a40c3cd2d39",
+        "expected": false,
+        "actual": false
+      }
+    ]
+  }
+}

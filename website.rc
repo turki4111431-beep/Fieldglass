@@ -1,0 +1,13 @@
+#include <windows.h>
+201 DIALOGEX 0, 0, 300, 118
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Quick Header Review"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Page URL", -1, 12, 11, 276, 10
+    EDITTEXT 101, 12, 24, 276, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "Approve one HEAD request to your numeric loopback test server. Import a HAR for other websites. Query strings and fragments are omitted.", -1, 12, 45, 276, 25
+    LTEXT "", 102, 12, 72, 276, 12
+    PUSHBUTTON "Cancel", IDCANCEL, 147, 91, 48, 16
+    DEFPUSHBUTTON "Authorize and review", IDOK, 200, 91, 88, 16
+END

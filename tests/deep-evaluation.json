@@ -1,0 +1,86 @@
+[
+  {
+    "id": "wide-policy",
+    "mime": "text/html",
+    "body": "<html><head></head><body>fixture</body></html>",
+    "headers": {
+      "Content-Security-Policy": "default-src 'self'; script-src *"
+    },
+    "expected": [
+      "CSP-001"
+    ]
+  },
+  {
+    "id": "fallback-in-policy",
+    "mime": "text/html",
+    "body": "<html>fixture</html>",
+    "headers": {
+      "Content-Security-Policy": "default-src *; script-src-elem 'self'"
+    },
+    "expected": []
+  },
+  {
+    "id": "mixed-css",
+    "mime": "text/css",
+    "body": "@import 'http://fixture.invalid/stylesheet.css';",
+    "headers": {},
+    "expected": [
+      "MIX-001"
+    ]
+  },
+  {
+    "id": "secure-css",
+    "mime": "text/css",
+    "body": "/* http://fixture.invalid/comment */ div {background:url('/sample.svg')}",
+    "headers": {},
+    "expected": []
+  },
+  {
+    "id": "session-name",
+    "mime": "application/json",
+    "body": "{}",
+    "headers": {
+      "Set-Cookie": "JSESSIONID=example; Secure; Path=/"
+    },
+    "expected": [
+      "SESSION-001"
+    ]
+  },
+  {
+    "id": "session-protected",
+    "mime": "application/json",
+    "body": "{}",
+    "headers": {
+      "Set-Cookie": "JSESSIONID=example; Secure; HttpOnly; Path=/"
+    },
+    "expected": []
+  },
+  {
+    "id": "opaque-policy",
+    "mime": "application/json",
+    "body": "{}",
+    "headers": {
+      "Access-Control-Allow-Origin": "null",
+      "Access-Control-Allow-Credentials": "true"
+    },
+    "expected": [
+      "CORS-002"
+    ]
+  },
+  {
+    "id": "uncredentialed-policy",
+    "mime": "application/json",
+    "body": "{}",
+    "headers": {
+      "Access-Control-Allow-Origin": "null"
+    },
+    "expected": []
+  },
+  {
+    "id": "malformed-json",
+    "mime": "application/json",
+    "body": "{",
+    "headers": {},
+    "expected": []
+  }
+]

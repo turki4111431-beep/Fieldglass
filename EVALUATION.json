@@ -1,0 +1,122 @@
+{
+  "method": "Separate frozen synthetic artifacts. Match units are artifact/rule pairs; true negative counts are whole cases. Parser correctness is compared to the declared incomplete state. Reproducibility means byte-identical serialized observations on two fresh evaluations.",
+  "limitations": "Same-project labels and sanitized controls with no live application sessions. Scores apply only to this corpus. Zero denominators are null.",
+  "corpus_sha256": "533b4cd99ff780a02b2d561d79f421af2e43ad1302569b4ab7967d0720902008",
+  "overall": {
+    "counts": {
+      "cases": 12,
+      "matched": 12,
+      "tp": 3,
+      "tn_cases": 9,
+      "fp": 0,
+      "missed": 0,
+      "parser_matches": 12,
+      "reproducible": 12,
+      "applicable": [
+        "API-001",
+        "CFG-001",
+        "FORM-001",
+        "SEC-001"
+      ]
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "categories": {
+    "API access declarations": {
+      "counts": {
+        "cases": 2,
+        "matched": 2,
+        "tp": 1,
+        "tn_cases": 1,
+        "fp": 0,
+        "missed": 0,
+        "parser_matches": 2,
+        "reproducible": 2,
+        "applicable": [
+          "API-001",
+          "SEC-001"
+        ]
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "access configuration": {
+      "counts": {
+        "cases": 2,
+        "matched": 2,
+        "tp": 1,
+        "tn_cases": 1,
+        "fp": 0,
+        "missed": 0,
+        "parser_matches": 2,
+        "reproducible": 2,
+        "applicable": [
+          "CFG-001",
+          "SEC-001"
+        ]
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "dependency intelligence": {
+      "counts": {
+        "cases": 1,
+        "matched": 1,
+        "tp": 0,
+        "tn_cases": 1,
+        "fp": 0,
+        "missed": 0,
+        "parser_matches": 1,
+        "reproducible": 1,
+        "applicable": [
+          "SEC-001"
+        ]
+      },
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "form transport": {
+      "counts": {
+        "cases": 3,
+        "matched": 3,
+        "tp": 1,
+        "tn_cases": 2,
+        "fp": 0,
+        "missed": 0,
+        "parser_matches": 3,
+        "reproducible": 3,
+        "applicable": [
+          "FORM-001",
+          "SEC-001"
+        ]
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "parser correctness": {
+      "counts": {
+        "cases": 4,
+        "matched": 4,
+        "tp": 0,
+        "tn_cases": 4,
+        "fp": 0,
+        "missed": 0,
+        "parser_matches": 4,
+        "reproducible": 4,
+        "applicable": [
+          "SEC-001"
+        ]
+      },
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "unmatched": []
+}
